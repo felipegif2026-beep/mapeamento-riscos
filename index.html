@@ -4,11 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mapeamento de Risco em Obras - V8.13 BI Analytics</title>
+<title>Mapeamento de Risco em Obras - V8.15 BI Analytics</title>
 
 <!-- Leaflet CSS e JS -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
-<script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=4yLDhnK0UnezE83tSeZYo9cm5wg0goPgaAFcSl3VUGoejl-CtuHPx3UCQaCUhy6LpHryLpcSpe7OiffBnORywfutySoU_sMtlpnPayfUe6EUR4AtiomP3Z7vgt3op483T_wxt3YMOBmSljesnVFggcw8FXUbwJfDGxF9mJbRmmAocdT-GXHtuoPLjSy_xH1za_jvLgyh_0IY8pSHZC5diwRCFaeLV7v0tkW_rCrw8ny2CIPbe5zznwQpsAi0buhHZXv3osjO5fgwyKhSyBWN8YePc3NaX4asj1Hyomywi8mVNpg8wiaddjhfwy6bb7dBgLgA-v5w4lHScZnCtcI_YpQFOdFqJUPz0Z3ZkqhO1Zg" charset="UTF-8"></script><script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=eVWvfm4exmqgkE4FMGIbGG5PE-DNGY1m3q7GelmP8ZRA0Q8-uEA1zM5f9VwpCYFPpKmXzgv-92cRr4-ZH9T4waeIuBAGwMe4BOhfzvt-NMqv8OnAnGlKcY3xxx6IB6ZzSO_pgM1Eabo9CnLcqH8XI1trcrUs7rLU2aNBBenRTt_CtTt4IjNibyaUawSYvbs8v648C8LDEnI1xRIENaKpkulZVwmiwGAK-QRldNGJYElApzKJQ__1jKx1DMJGQ0jkMbX6I0ECJr5bhjmZ9_fgzH2souDLWr1nG10ESY5SLtTPHpNrdMs1QFctk3KB74INKHZwoKZ9XSXHIAXPNpwOpgxY1VvnK9q8a0jcq5SlIKY" charset="UTF-8"></script><script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=NevUScghbtZRRXawbrgHI4YkfbOyWk3fK5ynnZUVlmGJSDqbfRGxqdwz71beBHuEChk8MXRCju5Z7arOJCd3hmHfcwE6cEt5GelHqs6-0uV7aVf_v2YZ30rWfH0KwkeIXfTsEhQyFNk6Ajom2ex7ztXler8BoSDQhsgfeLXhvNhxN67-S178RRe5WYE7-Fu2IvZT99a6Qjz6tDwo1t-hdHct7kDqR06nXLDq-yCaZHsoE_7i1UMjH80Ot7dEKvLX_JuasK-qsHHoZ0xGVr5sD9so2cAHN7XsR6JQvfaW06GCEzZaCfaDE_1L5cpBQ6oGjhUiO5H3RTnFc_KDWszfm4ezb4QWvGUAofzDXlDDw_8" charset="UTF-8"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=r7izT2aKeFeuM2QjxlQXInYbh2tB-VPI552FqXW6YToU7PWnQPcu0FNqFOuNBW-yhBaYeebcKtK1604lX49py9KbFcesAaJNkpbywpYxGPW8hPX1VE7JrBgsNl7AtSlNJizc4MsHhf8gINOnM89JtABj5g3EWiP8p1nRuKXOfgFwOGbbh1njl9pWJIaiKMn1Unlql9eBG6YXlPPqiBHehrhoLa81SLHJD22F7GAWX-DlJPW4Jw-Xk3qc6voyf3hTqZllhKkKa9mHaVKVuB5Eps13fyVVeH3D8sXCMipH71eT1Wy7z-3XHGJH-QACUIPm_YQElo-bBE2UNI3Mze9xhIg2jNfDN4F0vm9qy4Fmgqc" charset="UTF-8"></script><script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=4yLDhnK0UnezE83tSeZYo9cm5wg0goPgaAFcSl3VUGoejl-CtuHPx3UCQaCUhy6LpHryLpcSpe7OiffBnORywfutySoU_sMtlpnPayfUe6EUR4AtiomP3Z7vgt3op483T_wxt3YMOBmSljesnVFggcw8FXUbwJfDGxF9mJbRmmAocdT-GXHtuoPLjSy_xH1za_jvLgyh_0IY8pSHZC5diwRCFaeLV7v0tkW_rCrw8ny2CIPbe5zznwQpsAi0buhHZXv3osjO5fgwyKhSyBWN8YePc3NaX4asj1Hyomywi8mVNpg8wiaddjhfwy6bb7dBgLgA-v5w4lHScZnCtcI_YpQFOdFqJUPz0Z3ZkqhO1Zg" charset="UTF-8"></script><script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=eVWvfm4exmqgkE4FMGIbGG5PE-DNGY1m3q7GelmP8ZRA0Q8-uEA1zM5f9VwpCYFPpKmXzgv-92cRr4-ZH9T4waeIuBAGwMe4BOhfzvt-NMqv8OnAnGlKcY3xxx6IB6ZzSO_pgM1Eabo9CnLcqH8XI1trcrUs7rLU2aNBBenRTt_CtTt4IjNibyaUawSYvbs8v648C8LDEnI1xRIENaKpkulZVwmiwGAK-QRldNGJYElApzKJQ__1jKx1DMJGQ0jkMbX6I0ECJr5bhjmZ9_fgzH2souDLWr1nG10ESY5SLtTPHpNrdMs1QFctk3KB74INKHZwoKZ9XSXHIAXPNpwOpgxY1VvnK9q8a0jcq5SlIKY" charset="UTF-8"></script><script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=NevUScghbtZRRXawbrgHI4YkfbOyWk3fK5ynnZUVlmGJSDqbfRGxqdwz71beBHuEChk8MXRCju5Z7arOJCd3hmHfcwE6cEt5GelHqs6-0uV7aVf_v2YZ30rWfH0KwkeIXfTsEhQyFNk6Ajom2ex7ztXler8BoSDQhsgfeLXhvNhxN67-S178RRe5WYE7-Fu2IvZT99a6Qjz6tDwo1t-hdHct7kDqR06nXLDq-yCaZHsoE_7i1UMjH80Ot7dEKvLX_JuasK-qsHHoZ0xGVr5sD9so2cAHN7XsR6JQvfaW06GCEzZaCfaDE_1L5cpBQ6oGjhUiO5H3RTnFc_KDWszfm4ezb4QWvGUAofzDXlDDw_8" charset="UTF-8"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <!-- Chart.js para Gráficos Dinâmicos -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -303,7 +303,7 @@ grid-template-columns: 1fr;
 <body>
 
 <header>
-📍 Mapeamento de Risco em Obras - V8.13 BI Analytics
+📍 Mapeamento de Risco em Obras - V8.15 BI Analytics
 </header>
 
 <div class="wrap">
@@ -645,7 +645,7 @@ const obras = {
 },
 '669':{ 
     empresa:'TRS', mes:'Novembro', nome:'669 • Capão Redondo - Aéreo (Relatório 023/2026 - 05.11)', coord:[-23.650,-46.770], risco:'Alto', cor:'#f97316', ro:'Sem RO (Vistoria 023/2026)', temRO:false, corPin:'#f97316',
-    historicoRisco: { meses: ['Setembro', 'Outubro', 'Novembro'], valores: [3, 3, 3] },
+    historicoRisco: { meses: ['Setembro', 'Outubro', 'Novembro'], valores: [3, 3, 1] },
     diagnosticoVistoria: 'Relatório 023/2026 (05.11.2026): Vistoria realizada pelo auditor Felipe Machado Lima na frente do Capão Redondo (Aéreo). Prestador Renan Vieira de Lacasa (Honda Fit cinza, placa NTI0E33). Constatou-se que o agente atuava com o braço direito imobilizado por gesso e tipoia (decorrente de acidente de motocicleta), limitando sua capacidade de resposta em emergências. Relato sobre presença não autorizada de indivíduo (Michael) no dia anterior. Paralisação temporária por chuvas (10h20 às 11h40).',
     detalheRO: 'Sem emissão de Relatório de Ocorrência (RO) formal; ocorrências registradas no Relatório de Vistoria 023/2026.',
     recomendacao: 'Avaliação imediata pela gestão e prestadora quanto à alocação de colaborador com limitação física em campo e reforço no controle de acesso de terceiros.'
@@ -656,6 +656,20 @@ const obras = {
     diagnosticoVistoria: 'Relatório de Vistoria 025/2026 (18/11/2026 - Auditor Felipe Machado Lima): Fiscalização na Rua José Flávio Viana (Parelheiros - Aéreo) acompanhando equipe da VIVO e prestadores da TR&S Leddo dos Santos Aguiar (CPF 033.520.915-79) e Maria do Socorro de Oliveira Aguiar (CPF 907.715.164-87), com moto Honda Bros 160 Preta (placa UPX 9A79). Reforço da orientação sobre registros fotográficos dos técnicos na retirada dos cabos. Observado distanciamento e postura evasiva/suspeita do agente Leddo durante toda a abordagem, concentrando a interlocução na agente Maria do Socorro. Às 09h30, acompanhado o transbordo dos cabos para o caminhão de logística; visita encerrada às 10h00 com reporte imediato à gestão direta.',
     detalheRO: 'Sem emissão de Relatório de Ocorrência (RO) formal para esta visita técnica (registrado via Relatório de Vistoria 025/2026 e comunicado imediato à gestão direta).',
     recomendacao: 'Solicitar validação cadastral e funcional completa do agente Leddo dos Santos Aguiar junto à TR&S, notificar formalmente a prestadora sobre postura colaborativa e engajamento integral, e manter monitoramento direcionado nas próximas frentes.'
+},
+'637_vis_026':{ 
+    empresa:'TRS', mes:'Novembro', nome:'637 • Campo Limpo - Diurno (Relatório 026/2026 - 24.11)', coord:[-23.6478,-46.7595], risco:'Alto', cor:'#f97316', ro:'Sem RO (Vistoria 026/2026)', temRO:false, corPin:'#f97316',
+    historicoRisco: { meses: ['Setembro', 'Outubro', 'Novembro'], valores: [3, 3, 3] },
+    diagnosticoVistoria: 'Relatório de Vistoria 026/2026 (24/11/2026 - Auditor Felipe Machado Lima): Fiscalização iniciada às 09h35 na Rua Silvestre Rodrigues (DG) e deslocamento às 09h45 para Estrada de Itapecerica, nº 2415. Prestadores Elcio Santos de Freitas (CPF 076.231.098-71) e Dorival M. de Souza (CPF 075.360.408-65 - retorno ao DG às 09h50), com Chevrolet Onix Prata (placa EIA 7G24). Constatado que o agente Elcio não realizava registros fotográficos da retirada de cabos e não solicitou identificação formal nem comunicou nos canais operacionais o comparecimento de um prestador externo (que se apresentou como integrante da GIF às 10h30).',
+    detalheRO: 'Sem emissão de Relatório de Ocorrência (RO) formal para esta visita técnica (registrado via Relatório de Vistoria 026/2026 e reportado imediatamente à gestão direta).',
+    recomendacao: 'Reforçar a obrigatoriedade de registros fotográficos contínuos durante a retirada de cabos e exigir identificação formal imediata e comunicação aos canais operacionais diante da presença de terceiros ou visitantes.'
+},
+'669_vis_027':{ 
+    empresa:'TRS', mes:'Novembro', nome:'669 • Capão Redondo (Relatório 027/2026 - 24.11)', coord:[-23.6522,-46.7718], risco:'Controlado', cor:'#22c55e', ro:'Sem RO (Vistoria 027/2026)', temRO:false, corPin:'#22c55e',
+    historicoRisco: { meses: ['Setembro', 'Outubro', 'Novembro'], valores: [3, 3, 1] },
+    diagnosticoVistoria: 'Relatório de Vistoria 027/2026 (24/11/2026 - Auditor Felipe Machado Lima): Fiscalização iniciada às 11h00 na Av. Guarujá, nº 266 (equipe VIVO acompanhada por seguranças da TCC) e deslocamento às 11h10 para Rua João de Almada. Prestadores da TR&S Sidnei Natal Redondaro (CPF 251.524.898-56 - agente policial) e Bruno Luis Esteves (CPF 348.928.768-10 - agente administrativo), com Fiat Argo Cinza (placa UAD-9B73). Equipe atuando em total conformidade com os procedimentos operacionais, demonstrando conhecimento das diretrizes fotográficas e postura adequada, sem desvios ou riscos identificados (Classificação: Baixo / Controlado).',
+    detalheRO: 'Sem emissão de Relatório de Ocorrência (RO) formal; vistoria de acompanhamento sem intercorrências (Relatório 027/2026).',
+    recomendacao: 'Manter a rotina de registros fotográficos, preservar os procedimentos de identificação e controle de terceiros e dar continuidade ao padrão de acompanhamento observado.'
 },
 '600_1':{ 
     empresa:'TRS', mes:'Setembro', nome:'600 • São Vicente Imigrantes (Aéreo - RO 001/2026)', coord:[-23.9675,-46.3850], risco:'Controlado', cor:'#22c55e', ro:'Com RO (RO 001/2026)', temRO:true, corPin:'#1e3a8a',
@@ -678,10 +692,10 @@ const dadosQualitativos = {
         inconsistencias: [
             '1. Roubo à Mão Armada de Veículo da Rede com Subtração de Cabos (Obra 649 Adventista - Always - RO 008/2026)',
             '2. Subtração de Cabos e Ameaças em Operações Noturnas (Obra 650) e Desvio de Função de ADM (Obra 664 - Vistoria 024)',
-            '3. Alocação de Agente com Limitação Física / Braço Imobilizado (Obra 669 - Capão Redondo)',
+            '3. Alocação de Agente com Limitação Física / Braço Imobilizado (Obra 669 - Vistoria 023; Regularizado na Vistoria 027)',
             '4. Fadiga Operacional e Excesso de Jornada em Operações Consecutivas',
             '5. Tentativas de Furto e Exposição de Carga em Ermelino Matarazzo (Obra 664 - TR&S - ROs 007 e 008)',
-            '6. Postura Evasiva e Distanciamento de Agente em Fiscalização Aérea (Obra 671 Parelheiros - TR&S - Vistoria 025/2026)'
+            '6. Falha de Registro Fotográfico e Controle de Acesso de Terceiros (Obra 637 Campo Limpo - Vistoria 026/2026)'
         ],
         mitigacoes: [
             '• Avaliação e Afastamento/Remanejamento de Agente com Restrição Médica/Física',
@@ -709,17 +723,17 @@ const dadosQualitativos = {
     },
     'TRS': {
         inconsistencias: [
-            '1. Alocação de Agente com Braço Imobilizado por Gesso/Tipóia (Obra 669 - Capão Redondo)',
+            '1. Alocação de Agente com Braço Imobilizado (Obra 669 - Vistoria 023; Regularizado com Nova Equipe na Vistoria 027)',
             '2. Fadiga Operacional e Sono em Posto de Trabalho (Rifaina 659)',
-            '3. Resistência da Equipe Técnica quanto a Registros Fotográficos (Rifaina 632)',
+            '3. Ausência de Registros Fotográficos e Falha na Identificação Formal de Terceiros (Obra 637 - Vistoria 026/2026)',
             '4. Tentativas de Furto Contidas em Ermelino Matarazzo (Obra 664 - ROs 007 e 008)',
             '5. Desvio de Função e Isolamento de Agente ADM na Guarda Estática de Cabos (Obra 664 - Vistoria 024/2026)',
             '6. Postura Retraída/Suspeita e Distanciamento Durante Abordagem de Auditoria (Obra 671 Parelheiros - Vistoria 025/2026)'
         ],
         mitigacoes: [
-            '• Revisão Imediata de Restrições Médicas para Alocação Operacional',
+            '• Regularização Comprovada na Obra 669 (Vistoria 027/2026 - Risco Reduzido para Baixo/Controlado)',
             '• Controle Rigoroso de Jornadas, Descanso e Prevenção de Fadiga',
-            '• Cobrança de Conformidade das Diretrizes Fotográficas com Apoio da Supervisão',
+            '• Orientação sobre Registros Fotográficos Obrigatórios e Identificação Formal de Terceiros (Obra 637 - Vistoria 026)',
             '• Reorientação de Escopo do Agente ADM e Sincronização de Corte/Recolhimento (Obra 664 - Vistoria 024)',
             '• Validação Cadastral/Funcional do Agente Leddo e Alinhamento de Postura Operacional (Obra 671 - Vistoria 025)'
         ]
