@@ -4,11 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mapeamento de Risco em Obras - V8.15 BI Analytics</title>
+<title>Mapeamento de Risco em Obras - V8.16 BI Analytics</title>
 
 <!-- Leaflet CSS e JS -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
-<script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=r7izT2aKeFeuM2QjxlQXInYbh2tB-VPI552FqXW6YToU7PWnQPcu0FNqFOuNBW-yhBaYeebcKtK1604lX49py9KbFcesAaJNkpbywpYxGPW8hPX1VE7JrBgsNl7AtSlNJizc4MsHhf8gINOnM89JtABj5g3EWiP8p1nRuKXOfgFwOGbbh1njl9pWJIaiKMn1Unlql9eBG6YXlPPqiBHehrhoLa81SLHJD22F7GAWX-DlJPW4Jw-Xk3qc6voyf3hTqZllhKkKa9mHaVKVuB5Eps13fyVVeH3D8sXCMipH71eT1Wy7z-3XHGJH-QACUIPm_YQElo-bBE2UNI3Mze9xhIg2jNfDN4F0vm9qy4Fmgqc" charset="UTF-8"></script><script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=4yLDhnK0UnezE83tSeZYo9cm5wg0goPgaAFcSl3VUGoejl-CtuHPx3UCQaCUhy6LpHryLpcSpe7OiffBnORywfutySoU_sMtlpnPayfUe6EUR4AtiomP3Z7vgt3op483T_wxt3YMOBmSljesnVFggcw8FXUbwJfDGxF9mJbRmmAocdT-GXHtuoPLjSy_xH1za_jvLgyh_0IY8pSHZC5diwRCFaeLV7v0tkW_rCrw8ny2CIPbe5zznwQpsAi0buhHZXv3osjO5fgwyKhSyBWN8YePc3NaX4asj1Hyomywi8mVNpg8wiaddjhfwy6bb7dBgLgA-v5w4lHScZnCtcI_YpQFOdFqJUPz0Z3ZkqhO1Zg" charset="UTF-8"></script><script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=eVWvfm4exmqgkE4FMGIbGG5PE-DNGY1m3q7GelmP8ZRA0Q8-uEA1zM5f9VwpCYFPpKmXzgv-92cRr4-ZH9T4waeIuBAGwMe4BOhfzvt-NMqv8OnAnGlKcY3xxx6IB6ZzSO_pgM1Eabo9CnLcqH8XI1trcrUs7rLU2aNBBenRTt_CtTt4IjNibyaUawSYvbs8v648C8LDEnI1xRIENaKpkulZVwmiwGAK-QRldNGJYElApzKJQ__1jKx1DMJGQ0jkMbX6I0ECJr5bhjmZ9_fgzH2souDLWr1nG10ESY5SLtTPHpNrdMs1QFctk3KB74INKHZwoKZ9XSXHIAXPNpwOpgxY1VvnK9q8a0jcq5SlIKY" charset="UTF-8"></script><script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=NevUScghbtZRRXawbrgHI4YkfbOyWk3fK5ynnZUVlmGJSDqbfRGxqdwz71beBHuEChk8MXRCju5Z7arOJCd3hmHfcwE6cEt5GelHqs6-0uV7aVf_v2YZ30rWfH0KwkeIXfTsEhQyFNk6Ajom2ex7ztXler8BoSDQhsgfeLXhvNhxN67-S178RRe5WYE7-Fu2IvZT99a6Qjz6tDwo1t-hdHct7kDqR06nXLDq-yCaZHsoE_7i1UMjH80Ot7dEKvLX_JuasK-qsHHoZ0xGVr5sD9so2cAHN7XsR6JQvfaW06GCEzZaCfaDE_1L5cpBQ6oGjhUiO5H3RTnFc_KDWszfm4ezb4QWvGUAofzDXlDDw_8" charset="UTF-8"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=eyBgmNaFg2_Vr0noC0NBwr3tvR89qPPj4co6EfBGHal0KFwVwIwU24U4_rbfE4o5MivHnMVNSvaTzNm17ysyoQh2Ib_i7pRvjAZCo4QDoNhBAcS19B_OyT6la2u6mNxjnmfcIZbB1g3bvX9e3gM6FKl-LthpQX2IjcciL2fAGH7mK4dZuFTfrc-Tt-bXEFVMdYhmjTHmaxJ13LXwlDfzof_dP1Hj3hXwuqMQn9ug4a_cCaIQoYw2cJF-yzK5OCHsPxDSbxW6RiT9rHW87lwyYwKh8UiKev1AiS-uvnoOLHO_Q-JYZfp6KkEWhlquaoDCVueTWDA4BNrHmcZaun7Jwy6L-0QCeVaIuarLjlEUBb4" charset="UTF-8"></script><script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=r7izT2aKeFeuM2QjxlQXInYbh2tB-VPI552FqXW6YToU7PWnQPcu0FNqFOuNBW-yhBaYeebcKtK1604lX49py9KbFcesAaJNkpbywpYxGPW8hPX1VE7JrBgsNl7AtSlNJizc4MsHhf8gINOnM89JtABj5g3EWiP8p1nRuKXOfgFwOGbbh1njl9pWJIaiKMn1Unlql9eBG6YXlPPqiBHehrhoLa81SLHJD22F7GAWX-DlJPW4Jw-Xk3qc6voyf3hTqZllhKkKa9mHaVKVuB5Eps13fyVVeH3D8sXCMipH71eT1Wy7z-3XHGJH-QACUIPm_YQElo-bBE2UNI3Mze9xhIg2jNfDN4F0vm9qy4Fmgqc" charset="UTF-8"></script><script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=4yLDhnK0UnezE83tSeZYo9cm5wg0goPgaAFcSl3VUGoejl-CtuHPx3UCQaCUhy6LpHryLpcSpe7OiffBnORywfutySoU_sMtlpnPayfUe6EUR4AtiomP3Z7vgt3op483T_wxt3YMOBmSljesnVFggcw8FXUbwJfDGxF9mJbRmmAocdT-GXHtuoPLjSy_xH1za_jvLgyh_0IY8pSHZC5diwRCFaeLV7v0tkW_rCrw8ny2CIPbe5zznwQpsAi0buhHZXv3osjO5fgwyKhSyBWN8YePc3NaX4asj1Hyomywi8mVNpg8wiaddjhfwy6bb7dBgLgA-v5w4lHScZnCtcI_YpQFOdFqJUPz0Z3ZkqhO1Zg" charset="UTF-8"></script><script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=eVWvfm4exmqgkE4FMGIbGG5PE-DNGY1m3q7GelmP8ZRA0Q8-uEA1zM5f9VwpCYFPpKmXzgv-92cRr4-ZH9T4waeIuBAGwMe4BOhfzvt-NMqv8OnAnGlKcY3xxx6IB6ZzSO_pgM1Eabo9CnLcqH8XI1trcrUs7rLU2aNBBenRTt_CtTt4IjNibyaUawSYvbs8v648C8LDEnI1xRIENaKpkulZVwmiwGAK-QRldNGJYElApzKJQ__1jKx1DMJGQ0jkMbX6I0ECJr5bhjmZ9_fgzH2souDLWr1nG10ESY5SLtTPHpNrdMs1QFctk3KB74INKHZwoKZ9XSXHIAXPNpwOpgxY1VvnK9q8a0jcq5SlIKY" charset="UTF-8"></script><script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=NevUScghbtZRRXawbrgHI4YkfbOyWk3fK5ynnZUVlmGJSDqbfRGxqdwz71beBHuEChk8MXRCju5Z7arOJCd3hmHfcwE6cEt5GelHqs6-0uV7aVf_v2YZ30rWfH0KwkeIXfTsEhQyFNk6Ajom2ex7ztXler8BoSDQhsgfeLXhvNhxN67-S178RRe5WYE7-Fu2IvZT99a6Qjz6tDwo1t-hdHct7kDqR06nXLDq-yCaZHsoE_7i1UMjH80Ot7dEKvLX_JuasK-qsHHoZ0xGVr5sD9so2cAHN7XsR6JQvfaW06GCEzZaCfaDE_1L5cpBQ6oGjhUiO5H3RTnFc_KDWszfm4ezb4QWvGUAofzDXlDDw_8" charset="UTF-8"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <!-- Chart.js para Gráficos Dinâmicos -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -303,7 +303,7 @@ grid-template-columns: 1fr;
 <body>
 
 <header>
-📍 Mapeamento de Risco em Obras - V8.15 BI Analytics
+📍 Mapeamento de Risco em Obras - V8.16 BI Analytics
 </header>
 
 <div class="wrap">
@@ -319,10 +319,11 @@ grid-template-columns: 1fr;
 <div class="card" style="border-color: #38bdf8; margin-bottom:0;">
 <b>🗓️ Período / Mês</b>
 <select id="mes" onchange="aoMudarMes()">
-<option value="all">Todos (Set/Out/Nov)</option>
+<option value="all">Todos (Set/Out/Nov/Dez)</option>
 <option value="Setembro">Setembro / 2026</option>
 <option value="Outubro">Outubro / 2026</option>
 <option value="Novembro">Novembro / 2026</option>
+<option value="Dezembro">Dezembro / 2026</option>
 </select>
 </div>
 
@@ -475,6 +476,13 @@ grid-template-columns: 1fr;
 
 <script>
 const obras = {
+'676_003_ro_008':{ 
+    empresa:'TRS', mes:'Dezembro', nome:'676-003 • Obra Rifaina Jd. Bonfiglioli / Vila Sônia (RO 008/2026 - 02.12)', coord:[-23.5912,-46.7468], risco:'Crítico', cor:'#ef4444', ro:'Com RO (RO 008/2026 - Tentativa de Subtração / Risco Físico)', temRO:true, corPin:'#1e3a8a',
+    historicoRisco: { meses: ['Setembro', 'Outubro', 'Novembro', 'Dezembro'], valores: [3, 3, 3, 4] },
+    diagnosticoVistoria: 'Relatório de Ocorrência 008/2026 (02/12/2026 às 10h00 - Elaborado por Ulisses D\' El Rei / GIF): Execução de retirada de cabos na Tv. Negra Zeferina, 99-9 – Vila Sônia (região do Jardim Jaqueline) com caminhão de logística posicionado em ponto distinto (R. Sebastião Gonçalves, 37 – Vila Albano). A dissociação geográfica impediu cobertura visual simultânea pelo único agente de segurança alocado (Cândido). Agravante crítico de descumprimento das ordens formais e verbais de evacuação pela equipe de rede, que permaneceu em área hostil sem cobertura visual da escolta.',
+    detalheRO: 'RO 008/2026 (02/12/2026 às 10h00): Durante retirada de cabos dispostos no solo em viela de acesso à comunidade, populares abordaram e cercaram a equipe tentando subtrair o material. O agente Cândido interveio verbalmente para contenção e, junto à fiscal da VIVO (Sra. Priscila), ordenou evacuação imediata. A equipe de rede recusou-se a recuar. O agente reposicionou-se em ponto seguro junto à fiscal e ao caminhão na R. Sebastião Gonçalves, 37, acionando o Supervisor TRS (Vieira) e mantendo monitoramento até o recuo. Não houve perda patrimonial consumada, mas houve risco severo à integridade física.',
+    recomendacao: 'Alinhamento imediato com a supervisão operacional da contratante (VIVO) sobre obrigatoriedade de acatamento das ordens de evacuação, proibição de serviços em pontos sem cobertura visual da escolta e redimensionamento do efetivo de segurança para frentes dissociadas do caminhão de logística.'
+},
 '593':{ 
     empresa:'Always', mes:'Setembro', nome:'593 • Itapecerica da Serra (Vistoria 001/2026)', coord:[-23.731,-46.858], risco:'Crítico', cor:'#ef4444', ro:'Sem RO', temRO:false, corPin:'#ef4444',
     historicoRisco: { meses: ['Setembro', 'Outubro', 'Novembro'], valores: [4, 4, 4] },
@@ -690,19 +698,19 @@ const obras = {
 const dadosQualitativos = {
     'all': {
         inconsistencias: [
-            '1. Roubo à Mão Armada de Veículo da Rede com Subtração de Cabos (Obra 649 Adventista - Always - RO 008/2026)',
-            '2. Subtração de Cabos e Ameaças em Operações Noturnas (Obra 650) e Desvio de Função de ADM (Obra 664 - Vistoria 024)',
-            '3. Alocação de Agente com Limitação Física / Braço Imobilizado (Obra 669 - Vistoria 023; Regularizado na Vistoria 027)',
-            '4. Fadiga Operacional e Excesso de Jornada em Operações Consecutivas',
-            '5. Tentativas de Furto e Exposição de Carga em Ermelino Matarazzo (Obra 664 - TR&S - ROs 007 e 008)',
-            '6. Falha de Registro Fotográfico e Controle de Acesso de Terceiros (Obra 637 Campo Limpo - Vistoria 026/2026)'
+            '1. Cerco Hostil, Tentativa de Subtração de Cabos e Recusa de Evacuação pela Equipe Técnica (Obra 676-003 Jd. Bonfiglioli/Vila Sônia - TR&S - RO 008/2026)',
+            '2. Roubo à Mão Armada de Veículo da Rede com Subtração de Cabos (Obra 649 Adventista - Always - RO 008/2026)',
+            '3. Subtração de Cabos e Ameaças em Operações Noturnas (Obra 650) e Desvio de Função de ADM (Obra 664 - Vistoria 024)',
+            '4. Alocação de Agente com Limitação Física / Braço Imobilizado (Obra 669 - Vistoria 023; Regularizado na Vistoria 027)',
+            '5. Fadiga Operacional e Excesso de Jornada em Operações Consecutivas (Obra 659)',
+            '6. Tentativas de Furto e Exposição de Carga em Ermelino Matarazzo (Obra 664 - TR&S - ROs 007 e 008)'
         ],
         mitigacoes: [
+            '• Proibição de Execução sem Cobertura Visual da Escolta e Acatamento Obrigatório de Evacuação (Obra 676-003)',
+            '• Redimensionamento de Efetivo em Áreas Críticas com Frente Dissociada do Caminhão de Logística',
             '• Avaliação e Afastamento/Remanejamento de Agente com Restrição Médica/Física',
-            '• Reforço de Apoio Operacional e Monitoramento em Frentes Noturnas',
             '• Guarda Dedicada e Vigilância Ativa em Veículos de Carga de Cabos',
-            '• Revisão de Escalas e Gerenciamento Rigoroso de Descanso entre Jornadas',
-            '• Controle Rigoroso de Acesso e Cumprimento das Diretrizes de Segurança'
+            '• Revisão de Escalas e Gerenciamento Rigoroso de Descanso entre Jornadas'
         ]
     },
     'Always': {
@@ -723,19 +731,19 @@ const dadosQualitativos = {
     },
     'TRS': {
         inconsistencias: [
-            '1. Alocação de Agente com Braço Imobilizado (Obra 669 - Vistoria 023; Regularizado com Nova Equipe na Vistoria 027)',
-            '2. Fadiga Operacional e Sono em Posto de Trabalho (Rifaina 659)',
-            '3. Ausência de Registros Fotográficos e Falha na Identificação Formal de Terceiros (Obra 637 - Vistoria 026/2026)',
-            '4. Tentativas de Furto Contidas em Ermelino Matarazzo (Obra 664 - ROs 007 e 008)',
-            '5. Desvio de Função e Isolamento de Agente ADM na Guarda Estática de Cabos (Obra 664 - Vistoria 024/2026)',
-            '6. Postura Retraída/Suspeita e Distanciamento Durante Abordagem de Auditoria (Obra 671 Parelheiros - Vistoria 025/2026)'
+            '1. Cerco Hostil, Tentativa de Subtração de Cabos e Recusa de Evacuação pela Equipe de Rede (Obra 676-003 Jd. Bonfiglioli - RO 008/2026)',
+            '2. Dissociação Geográfica entre Frente de Retirada e Caminhão sem Cobertura Visual Simultânea (Obra 676-003 - RO 008/2026)',
+            '3. Alocação de Agente com Braço Imobilizado (Obra 669 - Vistoria 023; Regularizado com Nova Equipe na Vistoria 027)',
+            '4. Fadiga Operacional e Sono em Posto de Trabalho (Rifaina 659)',
+            '5. Tentativas de Furto Contidas em Ermelino Matarazzo (Obra 664 - ROs 007 e 008)',
+            '6. Desvio de Função de Agente ADM (Obra 664 - Vistoria 024) e Falha de Registro Fotográfico/Acesso (Obra 637 - Vistoria 026)'
         ],
         mitigacoes: [
+            '• Alinhamento Junto à Contratante (VIVO) sobre Obrigatoriedade de Acatamento de Ordens de Evacuação (Obra 676-003)',
+            '• Proibição de Serviços sem Cobertura Visual da Escolta e Redimensionamento de Efetivo em Áreas Críticas (Obra 676-003)',
             '• Regularização Comprovada na Obra 669 (Vistoria 027/2026 - Risco Reduzido para Baixo/Controlado)',
-            '• Controle Rigoroso de Jornadas, Descanso e Prevenção de Fadiga',
-            '• Orientação sobre Registros Fotográficos Obrigatórios e Identificação Formal de Terceiros (Obra 637 - Vistoria 026)',
-            '• Reorientação de Escopo do Agente ADM e Sincronização de Corte/Recolhimento (Obra 664 - Vistoria 024)',
-            '• Validação Cadastral/Funcional do Agente Leddo e Alinhamento de Postura Operacional (Obra 671 - Vistoria 025)'
+            '• Controle Rigoroso de Jornadas, Descanso e Prevenção de Fadiga (Obra 659)',
+            '• Reorientação de Escopo do Agente ADM e Sincronização de Corte/Recolhimento (Obra 664 - Vistoria 024)'
         ]
     }
 };
@@ -868,16 +876,16 @@ function aplicarFiltros() {
         }
     } else {
         tituloResumo.innerHTML = '📋 Resumo Geral';
-        let textoPeriodo = (mes === 'all') ? 'Setembro + Outubro + Novembro' : mes;
+        let textoPeriodo = (mes === 'all') ? 'Setembro + Outubro + Novembro + Dezembro' : mes;
         let textoEmpresa = (empresa === 'all') ? 'Todas as Empresas' : empresa;
         tintedResumo.innerHTML = 'Exibindo mapeamento consolidado do período: <b>' + textoPeriodo + '</b> | Empresa(s): <b>' + textoEmpresa + '</b>.';
         if (map) map.setView([-23.60, -46.75], 10);
 
         if (evolutionChart) {
-            evolutionChart.data.labels = ['Setembro', 'Outubro', 'Novembro'];
-            evolutionChart.data.datasets[0].data = [3, 3, 1];
-            evolutionChart.data.datasets[0].pointBackgroundColor = ['#f97316', '#f97316', '#22c55e'];
-            evolutionChart.data.datasets[0].borderColor = '#22c55e';
+            evolutionChart.data.labels = ['Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+            evolutionChart.data.datasets[0].data = [3, 3, 1, 4];
+            evolutionChart.data.datasets[0].pointBackgroundColor = ['#f97316', '#f97316', '#22c55e', '#ef4444'];
+            evolutionChart.data.datasets[0].borderColor = '#ef4444';
             evolutionChart.update();
         }
     }
@@ -958,17 +966,17 @@ window.addEventListener('load', function() {
     evolutionChart = new Chart(ctxEvolution, {
         type: 'line',
         data: {
-            labels: ['Setembro', 'Outubro', 'Novembro'],
+            labels: ['Setembro', 'Outubro', 'Novembro', 'Dezembro'],
             datasets: [{
                 label: 'Nível de Risco Residual',
-                data: [3, 3, 1],
-                borderColor: '#22c55e',
-                backgroundColor: 'rgba(34, 197, 94, 0.15)',
+                data: [3, 3, 1, 4],
+                borderColor: '#ef4444',
+                backgroundColor: 'rgba(239, 68, 68, 0.15)',
                 borderWidth: 3,
                 fill: true,
                 tension: 0.3,
                 pointRadius: 6,
-                pointBackgroundColor: ['#f97316', '#f97316', '#22c55e']
+                pointBackgroundColor: ['#f97316', '#f97316', '#22c55e', '#ef4444']
             }]
         },
         options: {
