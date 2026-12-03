@@ -1,1108 +1,1241 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mapeamento de Risco em Obras - V8.16 BI Analytics</title>
+<title>Mapeamento de Risco em Obras · V9</title>
 
-<!-- Leaflet CSS e JS -->
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
-<script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=eyBgmNaFg2_Vr0noC0NBwr3tvR89qPPj4co6EfBGHal0KFwVwIwU24U4_rbfE4o5MivHnMVNSvaTzNm17ysyoQh2Ib_i7pRvjAZCo4QDoNhBAcS19B_OyT6la2u6mNxjnmfcIZbB1g3bvX9e3gM6FKl-LthpQX2IjcciL2fAGH7mK4dZuFTfrc-Tt-bXEFVMdYhmjTHmaxJ13LXwlDfzof_dP1Hj3hXwuqMQn9ug4a_cCaIQoYw2cJF-yzK5OCHsPxDSbxW6RiT9rHW87lwyYwKh8UiKev1AiS-uvnoOLHO_Q-JYZfp6KkEWhlquaoDCVueTWDA4BNrHmcZaun7Jwy6L-0QCeVaIuarLjlEUBb4" charset="UTF-8"></script><script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=r7izT2aKeFeuM2QjxlQXInYbh2tB-VPI552FqXW6YToU7PWnQPcu0FNqFOuNBW-yhBaYeebcKtK1604lX49py9KbFcesAaJNkpbywpYxGPW8hPX1VE7JrBgsNl7AtSlNJizc4MsHhf8gINOnM89JtABj5g3EWiP8p1nRuKXOfgFwOGbbh1njl9pWJIaiKMn1Unlql9eBG6YXlPPqiBHehrhoLa81SLHJD22F7GAWX-DlJPW4Jw-Xk3qc6voyf3hTqZllhKkKa9mHaVKVuB5Eps13fyVVeH3D8sXCMipH71eT1Wy7z-3XHGJH-QACUIPm_YQElo-bBE2UNI3Mze9xhIg2jNfDN4F0vm9qy4Fmgqc" charset="UTF-8"></script><script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=4yLDhnK0UnezE83tSeZYo9cm5wg0goPgaAFcSl3VUGoejl-CtuHPx3UCQaCUhy6LpHryLpcSpe7OiffBnORywfutySoU_sMtlpnPayfUe6EUR4AtiomP3Z7vgt3op483T_wxt3YMOBmSljesnVFggcw8FXUbwJfDGxF9mJbRmmAocdT-GXHtuoPLjSy_xH1za_jvLgyh_0IY8pSHZC5diwRCFaeLV7v0tkW_rCrw8ny2CIPbe5zznwQpsAi0buhHZXv3osjO5fgwyKhSyBWN8YePc3NaX4asj1Hyomywi8mVNpg8wiaddjhfwy6bb7dBgLgA-v5w4lHScZnCtcI_YpQFOdFqJUPz0Z3ZkqhO1Zg" charset="UTF-8"></script><script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=eVWvfm4exmqgkE4FMGIbGG5PE-DNGY1m3q7GelmP8ZRA0Q8-uEA1zM5f9VwpCYFPpKmXzgv-92cRr4-ZH9T4waeIuBAGwMe4BOhfzvt-NMqv8OnAnGlKcY3xxx6IB6ZzSO_pgM1Eabo9CnLcqH8XI1trcrUs7rLU2aNBBenRTt_CtTt4IjNibyaUawSYvbs8v648C8LDEnI1xRIENaKpkulZVwmiwGAK-QRldNGJYElApzKJQ__1jKx1DMJGQ0jkMbX6I0ECJr5bhjmZ9_fgzH2souDLWr1nG10ESY5SLtTPHpNrdMs1QFctk3KB74INKHZwoKZ9XSXHIAXPNpwOpgxY1VvnK9q8a0jcq5SlIKY" charset="UTF-8"></script><script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=NevUScghbtZRRXawbrgHI4YkfbOyWk3fK5ynnZUVlmGJSDqbfRGxqdwz71beBHuEChk8MXRCju5Z7arOJCd3hmHfcwE6cEt5GelHqs6-0uV7aVf_v2YZ30rWfH0KwkeIXfTsEhQyFNk6Ajom2ex7ztXler8BoSDQhsgfeLXhvNhxN67-S178RRe5WYE7-Fu2IvZT99a6Qjz6tDwo1t-hdHct7kDqR06nXLDq-yCaZHsoE_7i1UMjH80Ot7dEKvLX_JuasK-qsHHoZ0xGVr5sD9so2cAHN7XsR6JQvfaW06GCEzZaCfaDE_1L5cpBQ6oGjhUiO5H3RTnFc_KDWszfm4ezb4QWvGUAofzDXlDDw_8" charset="UTF-8"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
-<!-- Chart.js para Gráficos Dinâmicos -->
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
 <style>
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
+:root{
+  --bg:#041631; --panel:#071f4a; --panel2:#05193d; --line:#15356b;
+  --txt:#eef2f8; --muted:#a9b8d0; --dim:#7489ab; --accent:#12A5DF; --cobalt:#0B3C86;
+  --r1:#22c55e; --r2:#eab308; --r3:#f97316; --r4:#ef4444;
+  --trs:#12A5DF; --alw:#c4b5fd;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt);font-size:13px;overflow-x:hidden;display:flex;flex-direction:column;height:100vh}
+header,.headline{flex:none}
+
+/* ---------- Header ---------- */
+header{display:flex;align-items:center;gap:16px;padding:12px 20px;background:var(--bg);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand h1{font-size:17px;font-weight:700;letter-spacing:.2px}
+.brand small{color:var(--muted);font-size:11.5px}
+.filters{margin-left:auto;display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.filters label{display:flex;flex-direction:column;gap:3px;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+select{min-width:150px;padding:7px 9px;border-radius:7px;background:var(--bg);color:var(--txt);border:1px solid var(--line);font-size:13px}
+select:focus{outline:none;border-color:var(--accent)}
+#fObra{min-width:240px}
+#fMes{min-width:170px}
+#fEmp,#fTipo,#fPol{min-width:125px}
+#fObra{min-width:220px}
+.btn{padding:8px 12px;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--txt);font-size:12.5px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+
+/* ---------- Headline ---------- */
+.headline{padding:14px 20px 16px;background:linear-gradient(180deg,#0B3C86 0%,#072a63 100%);border-bottom:2px solid var(--accent)}
+.hl-label{display:flex;align-items:baseline;gap:10px;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#fff;margin-bottom:10px}
+.hl-label span{font-weight:400;letter-spacing:.3px;text-transform:none;color:#cfe3f7;font-size:12.5px}
+.hl-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.hl-item{background:rgba(4,22,49,.55);border:1px solid rgba(18,165,223,.25);border-left:4px solid var(--c);border-radius:8px;padding:10px 12px}
+.hl-big{font-size:22px;font-weight:700;color:#fff;line-height:1.1}
+.hl-big small{font-size:13px;font-weight:600;color:var(--c);margin-left:5px}
+.hl-txt{font-size:12.5px;color:#d6e2f3;line-height:1.45;margin-top:5px}
+
+/* ---------- Layout ---------- */
+.wrap{display:flex;flex:1;min-height:0}
+.mapcol{flex:0 0 40%;position:relative;border-right:1px solid var(--line)}
+#map{height:100%;width:100%;background:#dfe6ee}
+.side{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+table.compacta td{padding:4px 6px;font-size:11.5px;line-height:1.4}
+table.compacta .chip{font-size:10px;padding:1px 6px}
+.card.acoes{padding:10px 14px}
+.card.acoes h3{margin-bottom:6px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid2>*,.grid3>*{min-width:0}
+.sec-title{font-size:13px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#fff;padding:4px 2px 0;border-top:1px solid var(--line);margin-top:2px;padding-top:12px}
+.sec-title span{font-weight:400;text-transform:none;letter-spacing:0;color:var(--dim);font-size:11.5px;margin-left:8px}
+.chip.pm{background:rgba(18,165,223,.2);color:#7dd3fc}
+.chip.priv{background:rgba(196,181,253,.16);color:#d8ccff}
+.take{font-size:14px;font-weight:600;color:#fff;margin:-4px 0 10px;line-height:1.35}
+.take em{font-style:normal;color:var(--accent)}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h3{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card h3 .note{font-size:10.5px;text-transform:none;letter-spacing:0;color:var(--dim);font-weight:400}
+
+/* ---------- KPIs ---------- */
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.kpi.pol .val{color:#12A5DF}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi .lbl{font-size:11px;color:var(--muted)}
+.kpi .val{font-size:26px;font-weight:700;margin:3px 0 1px;line-height:1.1}
+.kpi .sub{font-size:11px;color:var(--dim)}
+.kpi.alert .val{color:var(--r4)}
+.kpi.warn .val{color:var(--r3)}
+
+/* ---------- Tabelas ---------- */
+table{width:100%;border-collapse:collapse}
+th{font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--dim);font-weight:600;text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.emp-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+
+.chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap}
+.chip.r1{background:rgba(34,197,94,.15);color:#4ade80}
+.chip.r2{background:rgba(234,179,8,.15);color:#facc15}
+.chip.r3{background:rgba(249,115,22,.15);color:#fb923c}
+.chip.r4{background:rgba(239,68,68,.18);color:#f87171}
+.chip.st-aberta{background:rgba(239,68,68,.15);color:#fca5a5}
+.chip.st-andamento{background:rgba(234,179,8,.15);color:#fde047}
+.chip.st-concluida{background:rgba(34,197,94,.15);color:#86efac}
+.chip.ghost{background:rgba(18,165,223,.18);color:#7dd3fc}
+
+.chart-box{position:relative;height:210px}
+
+/* ---------- Heatmap ---------- */
+.heat td.cell{text-align:center;font-weight:600;border-radius:4px;font-variant-numeric:tabular-nums}
+.heat td{border-bottom:1px solid var(--bg)}
+
+/* ---------- Eventos ---------- */
+.ev{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ev:last-child{border-bottom:none}
+.ev:hover .ev-t{color:var(--accent)}
+.ev-date{flex:0 0 46px;color:var(--muted);font-variant-numeric:tabular-nums;font-size:12px;padding-top:1px}
+.ev-t{font-weight:600;margin-bottom:2px}
+.ev-d{color:var(--muted);font-size:12px;line-height:1.45}
+.empty{color:var(--dim);font-style:italic;padding:6px 0}
+
+/* ---------- Ficha da obra ---------- */
+.ficha{border-color:var(--accent)}
+.ficha-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.ficha-top h2{font-size:17px}
+.ficha-top .meta{color:var(--muted);font-size:12px;margin-top:3px}
+.tl{position:relative;padding-left:18px}
+.tl::before{content:'';position:absolute;left:5px;top:4px;bottom:4px;width:2px;background:var(--line)}
+.tl-item{position:relative;margin-bottom:14px}
+.tl-item::before{content:'';position:absolute;left:-17px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--c);border:2px solid var(--panel)}
+.tl-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:5px}
+.tl-head .d{font-weight:600}
+.tl-head .doc{color:var(--muted)}
+.blk{background:var(--panel2);border-left:3px solid var(--accent);padding:8px 10px;border-radius:5px;margin-top:5px;line-height:1.5;color:#cbd5e1}
+.blk.ro{border-left-color:var(--r3)}
+.blk.rec{border-left-color:var(--r1)}
+.blk .k{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--dim);margin-bottom:2px}
+.link{color:var(--accent);cursor:pointer;font-size:12px;background:none;border:none}
+
+/* ---------- Qualidade ---------- */
+.howto{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;color:var(--muted);font-size:12px;line-height:1.5}
+.howto b{display:block;color:var(--txt);font-size:12.5px;margin-bottom:2px}
+@media(max-width:1250px){.howto{grid-template-columns:1fr 1fr}.hl-grid{grid-template-columns:repeat(3,1fr)}}
+.map-msg{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:500;background:rgba(7,31,74,.96);border:1px solid var(--accent);border-radius:8px;padding:8px 12px;font-size:12px;color:var(--txt);width:80%;text-align:center;display:none}
+
+/* ---------- Mapa ---------- */
+.pin{width:16px;height:16px;border-radius:50%;background:var(--c);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.55)}
+.ro-tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.3px;color:#fff;background:var(--c);border:1.5px solid #fff;border-radius:4px;padding:1px 5px;line-height:13px;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.55)}
+.pol-tag{display:inline-block;font-size:9px;font-weight:800;color:#fff;background:#0B3C86;border:1.5px solid #12A5DF;border-radius:9px;padding:0 5px;line-height:13px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.zoom-baixo .leaflet-marker-pane .pol-tag{display:none}
+.pol-tag.priv{background:#5b4a99;border-color:#c4b5fd}
+.legend .ro-tag,.legend .pol-tag{font-size:7.5px;padding:0 3px;line-height:10px;border-width:1px}
+.ro-tag.sel{outline:2px solid var(--accent);outline-offset:2px}
+.leaflet-control-layers{background:rgba(7,31,74,.95)!important;color:var(--txt)!important;border:1px solid var(--line)!important;border-radius:8px!important;font-size:12px}
+.leaflet-control-layers-separator{border-top-color:var(--line)!important}
+.leaflet-control-layers{font-size:11px!important;line-height:1.35}
+.leaflet-control-layers-expanded{padding:6px 9px 6px 6px!important}
+.leaflet-control-layers-toggle{background-image:none!important;width:auto!important;height:auto!important;padding:4px 8px;color:var(--txt)!important;font-size:10.5px;font-weight:600;text-decoration:none}
+.leaflet-control-layers-toggle::after{content:'☰ Fundo e camadas'}
+.leaflet-control-layers label{margin:1px 0}
+.leaflet-control-layers input{margin:0 4px 0 0;transform:scale(.85)}
+.pin.perda{width:20px;height:20px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:12px;animation:pulse 1.8s infinite}
+.pin.sel{outline:2px solid var(--accent);outline-offset:4px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,.7)}70%{box-shadow:0 0 0 12px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+.leaflet-container{font-family:inherit}
+.leaflet-tooltip{background:var(--panel);color:var(--txt);border:1px solid var(--line);font-size:12px}
+.leaflet-tooltip-top:before{border-top-color:var(--line)}
+.legend{background:rgba(7,31,74,.92);border:1px solid var(--line);border-radius:6px;padding:5px 8px;color:var(--txt);font-size:10px;line-height:1.45;max-width:170px}
+.legend .row{display:flex;align-items:center;gap:5px}
+.legend .sw{width:8px;height:8px;border-radius:50%;flex:none}
+.legend .t{font-size:8.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-top:3px}
+.legend .lg-head{display:flex;justify-content:space-between;gap:10px;cursor:pointer;font-size:9px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#fff;user-select:none}
+.legend.fechada .lg-body{display:none}
+.legend .cols{display:grid;grid-template-columns:auto auto;column-gap:10px}
+
+/* ---------- Responsivo ---------- */
+@media(max-width:1250px){.kpis{grid-template-columns:repeat(3,1fr)}.grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:1000px){
+  body{height:auto}
+  .wrap{flex-direction:column}
+  .mapcol{flex:none;height:380px;border-right:none;border-bottom:1px solid var(--line)}
+  .side{overflow:visible}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .filters{margin-left:0}
+  .hl-grid{grid-template-columns:1fr 1fr}
 }
 
-body{
-font-family:'Segoe UI',Tahoma,sans-serif;
-background:#0f172a;
-color:#fff;
-overflow-x:hidden;
-}
-
-header{
-height:60px;
-padding:15px 20px;
-background:#111827;
-font-size:22px;
-font-weight:700;
-color:#38bdf8;
-display:flex;
-align-items:center;
-border-bottom:1px solid #334155;
-}
-
-.wrap{
-display:flex;
-height:calc(100vh - 60px);
-width: 100vw;
-overflow: hidden;
-}
-
-/* Área do Mapa */
-#map{
-flex: 1;
-height: 100%;
-min-width: 350px;
-background: #1e293b;
-position: relative;
-z-index: 1;
-}
-
-/* Painel Analítico Principal */
-.side{
-flex: 2;
-height: 100%;
-overflow-y: auto;
-background: #1e293b;
-padding: 16px;
-z-index: 2;
-}
-
-.card{
-background:#071a4a;
-border:1px solid #334155;
-border-radius:12px;
-padding:14px;
-margin-bottom:12px;
-}
-
-.card h3{
-margin-bottom:12px;
-color:#ffffff;
-font-size:15px;
-border-bottom:1px solid #1e293b;
-padding-bottom:6px;
-}
-
-.card b{
-display:block;
-margin-bottom:8px;
-color:#cbd5e1;
-}
-
-select{
-width:100%;
-padding:10px;
-border-radius:8px;
-background:#0f172a;
-color:#fff;
-border:1px solid #334155;
-font-size:14px;
-}
-
-select:focus{
-outline:none;
-border-color:#38bdf8;
-}
-
-/* Container Dinâmico de KPIs por Empresa */
-.kpis-container {
-display: grid;
-grid-template-columns: 1fr 1fr;
-gap: 12px;
-margin-bottom: 12px;
-transition: all 0.3s ease;
-}
-
-.kpis-container.single-column {
-grid-template-columns: 1fr;
-}
-
-.kpi-group-title {
-font-size: 15px;
-font-weight: bold;
-margin-bottom: 10px;
-display: flex;
-align-items: center;
-gap: 6px;
-}
-
-.kpis{
-display:grid;
-grid-template-columns: repeat(4, 1fr);
-gap:8px;
-}
-
-.kpi-card{
-padding:10px 6px;
-border-radius:8px;
-text-align:center;
-font-weight:600;
-font-size: 12px;
-}
-
-.kpi{
-font-size:20px;
-font-weight:700;
-margin-top:2px;
-}
-
-.blue{ background:#1e40af; }
-.green{ background:#166534; }
-.red{ background:#991b1b; }
-.purple{ background:#581c87; }
-
-/* Gráficos Lado a Lado */
-.charts-grid {
-display: grid;
-grid-template-columns: 1fr 1fr;
-gap: 12px;
-margin-bottom: 12px;
-}
-
-.chart-container {
-position: relative;
-height: 200px;
-width: 100%;
-}
-
-.item{
-padding:8px 10px;
-border-bottom:1px solid #334155;
-font-size:13px;
-line-height:1.4;
-}
-
-.item:last-child{
-border-bottom:none;
-}
-
-.badge-count {
-float: right;
-background: #334155;
-padding: 2px 8px;
-border-radius: 12px;
-font-size: 12px;
-font-weight: bold;
-}
-
-.status-critico{ color:#ef4444; font-weight:bold; }
-.status-alto{ color:#f97316; font-weight:bold; }
-.status-medio{ color:#eab308; font-weight:bold; }
-.status-controlado{ color:#22c55e; font-weight:bold; }
-
-/* Estilização da Ficha de Resumo da Obra */
-.ficha-obra {
-background: #0b1329;
-border: 1px solid #1e3a8a;
-border-radius: 8px;
-padding: 12px;
-font-size: 13px;
-line-height: 1.5;
-}
-
-.ficha-header {
-font-size: 15px;
-font-weight: bold;
-color: #38bdf8;
-border-bottom: 1px solid #334155;
-padding-bottom: 6px;
-margin-bottom: 10px;
-}
-
-.ficha-grid {
-display: grid;
-grid-template-columns: repeat(2, 1fr);
-gap: 10px;
-margin-bottom: 10px;
-}
-
-.ficha-item {
-background: #0f172a;
-padding: 8px;
-border-radius: 6px;
-border: 1px solid #1e293b;
-}
-
-.ficha-detalhe {
-background: #0f172a;
-padding: 10px;
-border-radius: 6px;
-border-left: 3px solid #38bdf8;
-margin-top: 8px;
-color: #cbd5e1;
-}
-
-.ficha-ro {
-background: #0f172a;
-padding: 10px;
-border-radius: 6px;
-border-left: 3px solid #f97316;
-margin-top: 8px;
-color: #cbd5e1;
-}
-
-/* Estilização Popup Leaflet */
-.leaflet-popup-content-wrapper {
-background: #0f172a;
-color: #fff;
-border: 1px solid #38bdf8;
-border-radius: 8px;
-}
-
-.leaflet-popup-tip {
-background: #0f172a;
-}
-
-.leaflet-popup-content{
-font-size:13px;
-line-height:1.4;
-}
-
-@media(max-width:1100px){
-.kpis{
-grid-template-columns: repeat(2, 1fr);
-}
-}
-
-@media(max-width:900px){
-body{
-overflow-y: auto;
-}
-
-.wrap{
-flex-direction:column;
-height:auto;
-overflow: visible;
-}
-
-#map{
-height:400px;
-width: 100%;
-}
-
-.side{
-width:100%;
-height: auto;
-overflow: visible;
-}
-
-.kpis-container{
-grid-template-columns: 1fr !important;
-}
-
-.charts-grid{
-grid-template-columns: 1fr;
-}
-
-.ficha-grid {
-grid-template-columns: 1fr;
-}
+/* ---------- Impressão / PDF ---------- */
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  body{background:#fff;color:#111}
+  header,.headline{background:#fff;color:#111;border-color:#ccc}
+  .filters .btn{display:none}
+  .wrap{flex-direction:column;height:auto}
+  .mapcol{height:330px;flex:none;border:1px solid #ccc}
+  .side{overflow:visible}
+  .card,.kpi{background:#fff;border-color:#ccc;break-inside:avoid}
+  .kpi .lbl,.card h3,th,.ev-date,.ev-d,.kpi .sub{color:#555}
+  .blk{background:#f5f5f5;color:#222}
+  .ev-d{color:#222}
+  .headline{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-📍 Mapeamento de Risco em Obras - V8.16 BI Analytics
+  <div class="brand">
+    <h1>Mapeamento de Risco em Obras</h1>
+    <small>GIF International · V9 · Painel executivo · Dados até 02/12/2026 · inclui Controle de Vistorias v14</small>
+  </div>
+  <div class="filters">
+    <label>Período<select id="fMes"></select></label>
+    <label>Empresa<select id="fEmp">
+      <option value="all">Todas</option>
+      <option value="TRS">TR&amp;S</option>
+      <option value="Always">Always</option>
+    </select></label>
+    <label>Registros<select id="fTipo">
+      <option value="all">Vistorias e ROs</option>
+      <option value="RO">Somente ROs</option>
+      <option value="Vistoria">Somente vistorias</option>
+    </select></label>
+    <label>Agente policial<select id="fPol">
+      <option value="all">Todos</option>
+      <option value="sim">Com policial (PM)</option>
+      <option value="nao">Sem policial</option>
+    </select></label>
+    <label>Obra<select id="fObra"></select></label>
+    <button class="btn" onclick="limpar()">Limpar</button>
+    <button class="btn" onclick="window.print()">Exportar PDF</button>
+  </div>
 </header>
 
+<section class="headline" id="headline"></section>
+
 <div class="wrap">
+  <div class="mapcol"><div id="map"></div><div class="map-msg" id="mapMsg"></div></div>
 
-<!-- Mapa Menor (Lado Esquerdo) -->
-<div id="map"></div>
+  <main class="side">
+    <div class="kpis" id="kpis"></div>
 
-<!-- Painel Analítico Expandido (Lado Direito) -->
-<div class="side">
+    <div class="card ficha" id="ficha" style="display:none"></div>
 
-<!-- Filtros No Topo do Painel -->
-<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px;">
-<div class="card" style="border-color: #38bdf8; margin-bottom:0;">
-<b>🗓️ Período / Mês</b>
-<select id="mes" onchange="aoMudarMes()">
-<option value="all">Todos (Set/Out/Nov/Dez)</option>
-<option value="Setembro">Setembro / 2026</option>
-<option value="Outubro">Outubro / 2026</option>
-<option value="Novembro">Novembro / 2026</option>
-<option value="Dezembro">Dezembro / 2026</option>
-</select>
-</div>
-
-<div class="card" style="margin-bottom:0;">
-<b>Empresa</b>
-<select id="empresa" onchange="aoMudarEmpresa()">
-<option value="all">Todas as Empresas</option>
-<option value="Always">Always</option>
-<option value="TRS">TR&S</option>
-</select>
-</div>
-
-<div class="card" style="margin-bottom:0;">
-<b>Obra</b>
-<select id="obra" onchange="aplicarFiltros()">
-<option value="all">Todas as Obras</option>
-</select>
-</div>
-</div>
-
-<!-- KPIs Dinâmicos Vinculados ao Filtro de Empresa -->
-<div class="kpis-container" id="kpisContainer">
-    <!-- Bloco TR&S -->
-    <div class="card" id="cardTRS" style="margin-bottom:0; padding:12px;">
-        <div class="kpi-group-title" style="color:#38bdf8;">🏢 TR&S Analytics</div>
-        <div class="kpis">
-            <div class="kpi-card blue">
-                <div>Total Obras</div>
-                <div class="kpi" id="kpiTotalTRS">13</div>
-            </div>
-            <div class="kpi-card purple">
-                <div>ROs Elaborados</div>
-                <div class="kpi" id="kpiROsTRS">6</div>
-            </div>
-            <div class="kpi-card red">
-                <div>Obras Críticas/Altas</div>
-                <div class="kpi" id="kpiCriticasTRS">3</div>
-            </div>
-            <div class="kpi-card green">
-                <div>Obras Controladas</div>
-                <div class="kpi" id="kpiControladasTRS">10</div>
-            </div>
-        </div>
+    <div class="grid3">
+      <div class="card">
+        <h3>Status atual das obras</h3>
+        <p class="take" id="tkDonut"></p>
+        <div class="chart-box"><canvas id="cDonut"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>Ocorrências por desfecho</h3>
+        <p class="take" id="tkDesf"></p>
+        <div class="chart-box"><canvas id="cDesf"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>Vistorias e ROs por mês</h3>
+        <p class="take" id="tkMensal"></p>
+        <div class="chart-box"><canvas id="cMensal"></canvas></div>
+      </div>
     </div>
 
-    <!-- Bloco Always -->
-    <div class="card" id="cardAlways" style="margin-bottom:0; padding:12px;">
-        <div class="kpi-group-title" style="color:#f97316;">🏢 Always Analytics</div>
-        <div class="kpis">
-            <div class="kpi-card blue">
-                <div>Total Obras</div>
-                <div class="kpi" id="kpiTotalAlways">11</div>
-            </div>
-            <div class="kpi-card purple">
-                <div>ROs Elaborados</div>
-                <div class="kpi" id="kpiROsAlways">1</div>
-            </div>
-            <div class="kpi-card red">
-                <div>Obras Críticas</div>
-                <div class="kpi" id="kpiCriticasAlways">2</div>
-            </div>
-            <div class="kpi-card green">
-                <div>Obras Controladas</div>
-                <div class="kpi" id="kpiControladasAlways">3</div>
-            </div>
-        </div>
+    <div class="sec-title">Perfil policial das equipes <span>base: planilha Controle de Vistorias · cada vistoria conta uma vez</span></div>
+    <div class="grid3">
+      <div class="card">
+        <h3>Inconsistências com e sem policial</h3>
+        <p class="take" id="tkPolInc"></p>
+        <div class="chart-box"><canvas id="cPolInc"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>Perfil de segurança por empresa</h3>
+        <p class="take" id="tkPolEmp"></p>
+        <div class="chart-box"><canvas id="cPolEmp"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>Vestimenta adequada</h3>
+        <p class="take" id="tkVest"></p>
+        <div class="chart-box"><canvas id="cVest"></canvas></div>
+      </div>
     </div>
-</div>
 
-<!-- Resumo Selecionado -->
-<div class="card">
-<h3 id="tituloResumo">📋 Resumo Geral</h3>
-<div id="textoResumo">Exibindo todas as obras mapeadas.</div>
-</div>
-
-<!-- Card do Gráfico de Evolução Por Obra -->
-<div class="card" id="cardEvolucao" style="margin-bottom: 12px; border-color: #22c55e;">
-    <h3>📉 Evolução Temporal do Risco da Obra (Efetividade das Mitigações)</h3>
-    <div class="chart-container" style="height: 180px;">
-        <canvas id="evolutionChart"></canvas>
+    <div class="grid2">
+      <div class="card">
+        <h3 id="tEvol">Evolução do risco <span class="note"></span></h3>
+        <p class="take" id="tkEvol"></p>
+        <div class="chart-box"><canvas id="cEvol"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>Status atual por empresa</h3>
+        <p class="take" id="tkEmp"></p>
+        <div class="chart-box"><canvas id="cEmp"></canvas></div>
+      </div>
     </div>
-</div>
 
-<!-- Gráficos Analíticos Consolidados (Chart.js) -->
-<div class="charts-grid">
-<div class="card" style="margin-bottom:0;">
-<h3>📈 Distribuição de Riscos por Nível</h3>
-<div class="chart-container">
-<canvas id="riskChart"></canvas>
-</div>
-</div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Principais inconsistências <span class="note">nº de registros por categoria</span></h3>
+        <p class="take" id="tkCat"></p>
+        <div class="chart-box" style="height:250px"><canvas id="cCat"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>Linha do tempo de ocorrências <span class="note">clique para abrir a obra</span></h3>
+        <div id="eventos"></div>
+      </div>
+    </div>
 
-<div class="card" style="margin-bottom:0;">
-<h3>📊 Relatórios de Ocorrência (RO) por Empresa</h3>
-<div class="chart-container">
-<canvas id="roChart"></canvas>
-</div>
-</div>
-</div>
+    <div class="card">
+      <h3>Comparativo por empresa <span class="note">status atual = registro mais recente de cada obra no período</span></h3>
+      <div id="comparativo"></div>
+    </div>
 
-<!-- Status e Ranking -->
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
-<div class="card" style="margin-bottom:0;">
-<h3>🏢 Status de ROs por Empresa</h3>
-<div class="item">
-<b>TR&S:</b> <span style="color:#38bdf8; font-weight:bold;">Possui ROs</span> <span class="badge-count" id="roTRS">6 ROs</span>
-</div>
-<div class="item">
-<b>Always:</b> <span style="color:#f97316; font-weight:bold;">Possui ROs</span> <span class="badge-count" id="roAlways">2 ROs</span>
-</div>
-</div>
+    <div class="card acoes">
+      <h3>Ações recomendadas <span class="note">prioridade pelo risco atual da obra</span></h3>
+      <div id="acoes"></div>
+    </div>
 
-<div class="card" style="margin-bottom:0;">
-<h3>📊 Distribuição do Ranking Residual</h3>
-<div class="item">🔴 <span class="status-critico">Crítico (Res. 29):</span> <span class="badge-count" id="cntCritico">3 Obras</span></div>
-<div class="item">🟠 <span class="status-alto">Alto (Res. 18 - 24):</span> <span class="badge-count" id="cntAlto">4 Obras</span></div>
-<div class="item">🟡 <span class="status-medio">Médio (Res. 15):</span> <span class="badge-count" id="cntMedio">6 Obras</span></div>
-<div class="item">🟢 <span class="status-controlado">Controlado (Res. 2 - 5):</span> <span class="badge-count" id="cntControlado">12 Obras</span></div>
-</div>
-</div>
-
-<!-- Inconsistências e Mitigações Dinâmicas por Filtro -->
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
-<div class="card" style="margin-bottom:0;">
-<h3 id="tituloInconsistencias">⚠️ Principais Inconsistências Recorrentes</h3>
-<div id="listaInconsistencias"></div>
-</div>
-
-<div class="card" style="margin-bottom:0;">
-<h3 id="tituloMitigações">🛡️ Principais Ações de Mitigação</h3>
-<div id="listaMitigacoes"></div>
-</div>
-</div>
-
-<!-- Legenda -->
-<div class="card">
-<h3>🎯 Legenda do Mapa</h3>
-<div style="display: flex; gap: 15px; flex-wrap: wrap;">
-<div class="item" style="border:none;">🔴 <span class="status-critico">Crítico</span></div>
-<div class="item" style="border:none;">🟠 <span class="status-alto">Alto</span></div>
-<div class="item" style="border:none;">🟡 <span class="status-medio">Médio</span></div>
-<div class="item" style="border:none;">🟢 <span class="status-controlado">Controlado / Baixo</span></div>
-<div class="item" style="border:none;">🔵 <span style="color:#38bdf8; font-weight:bold;">Com RO (Azul)</span></div>
-</div>
-</div>
-
-</div>
-
+    <div class="card">
+      <h3>Como ler este painel</h3>
+      <div class="howto">
+        <div><b>Mapa</b>Círculos são obras (cor = status atual). Etiquetas "RO" são relatórios de ocorrência, coloridos pelo desfecho. No canto do mapa dá para trocar o fundo e ligar ou desligar cada camada.</div>
+        <div><b>Cores</b>Indicam o nível de risco: <span style="color:#f87171">Crítico</span>, <span style="color:#fb923c">Alto</span>, <span style="color:#facc15">Médio</span> e <span style="color:#4ade80">Controlado</span>.</div>
+        <div><b>Status atual</b>É o risco apontado no registro mais recente de cada obra dentro do período escolhido.</div>
+        <div><b>Obras x registros</b>Cada obra é contada uma vez. Vistorias e ROs da mesma obra somam em "Registros".</div>
+        <div><b>Perfil policial</b>Vem da planilha Controle de Vistorias: presença de agente policial, área de segurança e vestimenta. "Inconsistência dos agentes" segue a mesma planilha.</div>
+        <div><b>Privacidade</b>Agentes aparecem só com as iniciais do nome, sem CPF ou placa de veículo.</div>
+      </div>
+    </div>
+  </main>
 </div>
 
 <script>
-const obras = {
-'676_003_ro_008':{ 
-    empresa:'TRS', mes:'Dezembro', nome:'676-003 • Obra Rifaina Jd. Bonfiglioli / Vila Sônia (RO 008/2026 - 02.12)', coord:[-23.5912,-46.7468], risco:'Crítico', cor:'#ef4444', ro:'Com RO (RO 008/2026 - Tentativa de Subtração / Risco Físico)', temRO:true, corPin:'#1e3a8a',
-    historicoRisco: { meses: ['Setembro', 'Outubro', 'Novembro', 'Dezembro'], valores: [3, 3, 3, 4] },
-    diagnosticoVistoria: 'Relatório de Ocorrência 008/2026 (02/12/2026 às 10h00 - Elaborado por Ulisses D\' El Rei / GIF): Execução de retirada de cabos na Tv. Negra Zeferina, 99-9 – Vila Sônia (região do Jardim Jaqueline) com caminhão de logística posicionado em ponto distinto (R. Sebastião Gonçalves, 37 – Vila Albano). A dissociação geográfica impediu cobertura visual simultânea pelo único agente de segurança alocado (Cândido). Agravante crítico de descumprimento das ordens formais e verbais de evacuação pela equipe de rede, que permaneceu em área hostil sem cobertura visual da escolta.',
-    detalheRO: 'RO 008/2026 (02/12/2026 às 10h00): Durante retirada de cabos dispostos no solo em viela de acesso à comunidade, populares abordaram e cercaram a equipe tentando subtrair o material. O agente Cândido interveio verbalmente para contenção e, junto à fiscal da VIVO (Sra. Priscila), ordenou evacuação imediata. A equipe de rede recusou-se a recuar. O agente reposicionou-se em ponto seguro junto à fiscal e ao caminhão na R. Sebastião Gonçalves, 37, acionando o Supervisor TRS (Vieira) e mantendo monitoramento até o recuo. Não houve perda patrimonial consumada, mas houve risco severo à integridade física.',
-    recomendacao: 'Alinhamento imediato com a supervisão operacional da contratante (VIVO) sobre obrigatoriedade de acatamento das ordens de evacuação, proibição de serviços em pontos sem cobertura visual da escolta e redimensionamento do efetivo de segurança para frentes dissociadas do caminhão de logística.'
-},
-'593':{ 
-    empresa:'Always', mes:'Setembro', nome:'593 • Itapecerica da Serra (Vistoria 001/2026)', coord:[-23.731,-46.858], risco:'Crítico', cor:'#ef4444', ro:'Sem RO', temRO:false, corPin:'#ef4444',
-    historicoRisco: { meses: ['Setembro', 'Outubro', 'Novembro'], valores: [4, 4, 4] },
-    diagnosticoVistoria: 'Ausência total de supervisão presencial dedicada. Identificados desvios graves de EPIs e falta de emissão de ROs obrigatórios. Área com histórico de vulnerabilidade patrimonial.',
-    detalheRO: 'Nenhum Relatório de Ocorrência registrado para esta frente no período.',
-    recomendacao: 'Alocação imediata de supervisor fixo em campo e paralisação temporária das atividades até regularização documental de segurança.'
-},
-'608':{ 
-    empresa:'Always', mes:'Setembro', nome:'608 • Taboão da Serra (Setembro - Sem RO)', coord:[-23.623,-46.785], risco:'Alto', cor:'#f97316', ro:'Sem RO', temRO:false, corPin:'#f97316',
-    historicoRisco: { meses: ['Setembro', 'Outubro', 'Novembro'], valores: [3, 3, 1] },
-    diagnosticoVistoria: 'Inconsistências no cumprimento de procedimentos operacionais padrão e falta de comunicação via canais oficiais. Risco residual elevado devido à falta de acompanhamento de campo.',
-    detalheRO: 'Sem ocorrências formais registradas.',
-    recomendacao: 'Realizar auditoria presencial emergencial e estabelecer checklist obrigatório de início de jornada.'
-},
-'608_nov':{ 
-    empresa:'Always', mes:'Novembro', nome:'608 • Taboão da Serra (Relatório 022/2026 - 04.11)', coord:[-23.626,-46.788], risco:'Controlado', cor:'#22c55e', ro:'Sem RO (Relatório 022/2026)', temRO:false, corPin:'#22c55e',
-    historicoRisco: { meses: ['Setembro', 'Outubro', 'Novembro'], valores: [3, 3, 1] },
-    diagnosticoVistoria: 'Relatório 022/2026 (04.11.2026): Vistoria realizada na frente de Taboão da Serra. Atividades executadas em conformidade com os procedimentos operacionais. Agentes Carlos Eduardo de Jesus Correia e Ronaldo Alonso da Costa Filho desempenhando funções adequadamente (retirada e escolta), demonstrando pleno conhecimento dos procedimentos fotográficos, sem falhas ou desvios.',
-    detalheRO: 'Sem emissão de Relatório de Ocorrência (RO) formal para esta vistoria de novembro.',
-    recomendacao: 'Manutenção da supervisão ativa e cumprimento contínuo dos padrões operacionais e diretrizes de segurança.'
-},
-'609':{ 
-    empresa:'Always', mes:'Setembro', nome:'609 • Chácara Santo Antônio (Sem RO)', coord:[-23.641,-46.695], risco:'Crítico', cor:'#ef4444', ro:'Sem RO', temRO:false, corPin:'#ef4444',
-    historicoRisco: { meses: ['Setembro', 'Outubro', 'Novembro'], valores: [4, 4, 4] },
-    diagnosticoVistoria: 'Obra em região urbana adensada com alto risco patrimonial e desvios operacionais recorrentes. Inexistência de Relatório de Ocorrência enviado.',
-    detalheRO: 'Sem histórico de RO emitido.',
-    recomendacao: 'Reforço de vigilância preventivo, aplicação de validação biométrica e credenciamento rigoroso da equipe.'
-},
-'619':{ 
-    empresa:'Always', mes:'Setembro', nome:'619 • Santo Amaro (Sem RO)', coord:[-23.656,-46.696], risco:'Controlado', cor:'#22c55e', ro:'Sem RO', temRO:false, corPin:'#22c55e',
-    historicoRisco: { meses: ['Setembro', 'Outubro', 'Novembro'], valores: [1, 1, 1] },
-    diagnosticoVistoria: 'Operação dentro dos padrões técnicos mínimos, porém sem registro oficial via RO. Risco controlado operacionalmente.',
-    detalheRO: 'Sem RO gerado.',
-    recomendacao: 'Formalizar os registros diários de segurança para manter o status controlado no sistema.'
-},
-'631':{ 
-    empresa:'TRS', mes:'Outubro', nome:'631 • Ibirapuera Noturno (R. Estados Unidos, 548)', coord:[-23.5682,-46.6631], risco:'Controlado', cor:'#22c55e', ro:'Com RO', temRO:true, corPin:'#1e3a8a',
-    historicoRisco: { meses: ['Setembro', 'Outubro', 'Novembro'], valores: [1, 1, 1] },
-    diagnosticoVistoria: 'Trabalho noturno monitorado com acompanhamento técnico presencial.',
-    detalheRO: 'Relatório de Ocorrência (RO) devidamente elaborado e validado para acompanhamento da atividade noturna.',
-    recomendacao: 'Manter o protocolo noturno vigente com atenção redobrada à iluminação do canteiro e sinalização viária.'
-},
-'632':{ 
-    empresa:'TRS', mes:'Outubro', nome:'632 • Tremembé (Relatório 021/2026)', coord:[-23.472,-46.612], risco:'Médio', cor:'#eab308', ro:'Sem RO (Vistoria 021/2026)', temRO:false, corPin:'#eab308',
-    historicoRisco: { meses: ['Setembro', 'Outubro', 'Novembro'], valores: [2, 2, 2] },
-    diagnosticoVistoria: 'Atuação regular da agente Cleide, porém identificada resistência da equipe técnica da VIVO quanto a registros fotográficos no WhatsApp. Furgão de transporte sem ajudante de carga e sem sistema de lacração.',
-    detalheRO: 'Sem RO registrado (Acompanhado via Relatório de Vistoria 021/2026).',
-    recomendacao: 'Manutenção dos controles pela agente, exigência do cumprimento das diretrizes fotográficas e reporte imediato à supervisão.'
-},
-'633':{ 
-    empresa:'TRS', mes:'Outubro', nome:'633 • Jardim Bonfiglioli (Sem RO)', coord:[-23.574,-46.724], risco:'Controlado', cor:'#22c55e', ro:'Sem RO', temRO:false, corPin:'#22c55e',
-    historicoRisco: { meses: ['Setembro', 'Outubro', 'Novembro'], valores: [1, 1, 1] },
-    diagnosticoVistoria: 'Atividade sem ocorrências graves registradas. Boa conformidade quanto ao uso de EPIs pelas equipes de campo.',
-    detalheRO: 'Sem RO emitido.',
-    recomendacao: 'Solicitar emissão periódica do RO para acompanhamento do ranking residual.'
-},
-'636':{ 
-    empresa:'TRS', mes:'Outubro', nome:'636 • Campo Limpo (Alto Risco - Sem RO)', coord:[-23.649,-46.758], risco:'Alto', cor:'#f97316', ro:'Sem RO', temRO:false, corPin:'#f97316',
-    historicoRisco: { meses: ['Setembro', 'Outubro', 'Novembro'], valores: [3, 3, 3] },
-    diagnosticoVistoria: 'Obra vinculada à TR&S com classificação de risco alto devido a vulnerabilidades operacionais e exposição em área externa, operando sem Relatório de Ocorrência (RO).',
-    detalheRO: 'Nenhum RO emitido para esta frente de trabalho.',
-    recomendacao: 'Intensificar a fiscalização presencial, garantir acompanhamento integral da equipe e monitorar de perto os fatores de risco elevado.'
-},
-'642_1':{ 
-    empresa:'Always', mes:'Outubro', nome:'642 • Osasco Rochdalle - Eq. 1 / Rua Cisne (Relatório 018/2026)', coord:[-23.518,-46.782], risco:'Controlado', cor:'#22c55e', ro:'Sem RO (Vistoria 018/2026)', temRO:false, corPin:'#22c55e',
-    historicoRisco: { meses: ['Setembro', 'Outubro', 'Novembro'], valores: [1, 1, 1] },
-    diagnosticoVistoria: 'Acesso restrito em via estreita (Rua Cisne) exigindo separação perimetral: caminhão alocado em rua adjacente sob guarda dedicada do Agente Valdivino, enquanto Agente Kaique acompanhava técnicos da VIVO. Conformidade integral.',
-    detalheRO: 'Sem RO gerado.',
-    recomendacao: 'Manter a adaptação tática em vias de dimensões reduzidas para garantir a segurança da carga e dos técnicos.'
-},
-'642_2':{ 
-    empresa:'Always', mes:'Outubro', nome:'642 • Osasco Rochdalle - Eq. 2 / Rua Parapuã (Relatório 017/2026)', coord:[-23.521,-46.785], risco:'Médio', cor:'#eab308', ro:'Sem RO (Vistoria 017/2026)', temRO:false, corPin:'#eab308',
-    historicoRisco: { meses: ['Setembro', 'Outubro', 'Novembro'], valores: [2, 2, 2] },
-    diagnosticoVistoria: 'Acompanhamento da equipe com veículo Voyage e carroçaria de cabos. Continuidade da alocação do agente Jean Carlos Tobias Pereira com pendência de validação cadastral funcional prévia.',
-    detalheRO: 'Sem RO emitido.',
-    recomendacao: 'Solicitar à empresa Always a confirmação e regularização do cadastro funcional do prestador Jean Carlos.'
-},
-'642_3':{ 
-    empresa:'Always', mes:'Outubro', nome:'642 • Osasco Rochdalle - EQ3 / Rua Guia (Relatório 016/2026)', coord:[-23.524,-46.788], risco:'Médio', cor:'#eab308', ro:'Sem RO (Vistoria 016/2026)', temRO:false, corPin:'#eab308',
-    historicoRisco: { meses: ['Setembro', 'Outubro', 'Novembro'], valores: [2, 2, 2] },
-    diagnosticoVistoria: 'Troca de última hora (Willian Diniz no lugar de Emerson). Desconhecimento prévio sobre diretriz de fotos de fios pendurados e dados desatualizados no grupo oficial.',
-    detalheRO: 'Sem RO registrado.',
-    recomendacao: 'Realizar reciclagem e instrução obrigatória de agentes substitutos antes da alocação e exigir validação prévia de escala.'
-},
-'646_1':{ 
-    empresa:'TRS', mes:'Outubro', nome:'646 • Jaraguá Subterrânea (RO Subterrâneo)', coord:[-23.442,-46.732], risco:'Controlado', cor:'#22c55e', ro:'Com RO', temRO:true, corPin:'#1e3a8a',
-    historicoRisco: { meses: ['Setembro', 'Outubro', 'Novembro'], valores: [1, 1, 1] },
-    diagnosticoVistoria: 'Atividade subterrânea de alta complexidade supervisionada.',
-    detalheRO: 'RO específico de espaço confinado/subterrâneo preenchido corretamente.',
-    recomendacao: 'Manter rigoroso controle de ventilação, detecção de gases e comunicação via rádio.'
-},
-'646_2':{ 
-    empresa:'TRS', mes:'Outubro', nome:'646 • Jaraguá Equipe 2 (RO 004/2026)', coord:[-23.445,-46.735], risco:'Controlado', cor:'#22c55e', ro:'Com RO (RO 004/2026)', temRO:true, corPin:'#1e3a8a',
-    historicoRisco: { meses: ['Setembro', 'Outubro', 'Novembro'], valores: [1, 1, 1] },
-    diagnosticoVistoria: 'Equipe operando em conformidade com as normas técnicas. Supervisão presencial atuante.',
-    detalheRO: 'RO 004/2026 emitido e validado com sucesso.',
-    recomendacao: 'Manter a rotina de Diálogo Diário de Segurança (DDS).'
-},
-'649':{ 
-    empresa:'Always', mes:'Outubro', nome:'649 • 1 AG Adventista _ 11000DV (Vistoria 014/2026)', coord:[-23.6552,-46.7712], risco:'Médio', cor:'#eab308', ro:'Sem RO (Vistoria 014/2026)', temRO:false, corPin:'#eab308',
-    historicoRisco: { meses: ['Setembro', 'Outubro', 'Novembro'], valores: [2, 2, 4] },
-    diagnosticoVistoria: 'Divergência na validação cadastral do prestador em campo (CPF não validado no sistema da gestão no momento da verificação) e postura inicial distante/pouco interativa.',
-    detalheRO: 'Sem RO gerado no período.',
-    recomendacao: 'Validação e regularização cadastral imediata junto à prestadora Always e gestão da operação antes de novas liberações de serviço.'
-},
-'649_nov_ro':{ 
-    empresa:'Always', mes:'Novembro', nome:'649 • 1AG - ADVENTISTA_11000DV - Aérea (RO 008/2026 - 14.11)', coord:[-23.6565,-46.7725], risco:'Crítico', cor:'#ef4444', ro:'Com RO (RO 008/2026 - Roubo à Mão Armada)', temRO:true, corPin:'#1e3a8a',
-    historicoRisco: { meses: ['Setembro', 'Outubro', 'Novembro'], valores: [2, 2, 4] },
-    diagnosticoVistoria: 'Apenas Relatório de Ocorrência (RO) registrado. Atividade aérea de retirada de cabos em ambiente urbano com equipe de escolta posicionada junto ao caminhão em ponto distinto do veículo de apoio da rede.',
-    detalheRO: 'RO 008/2026 (14/11/2026 às 11h00): Enquanto técnicos realizavam atividade em altura sobre escadas, um indivíduo armado abordou e anunciou assalto, subtraindo o automóvel da equipe da rede utilizado para acondicionamento temporário dos cabos. Polícia Militar (190) acionada. Veículo localizado posteriormente pelas autoridades, porém com os cabos armazenados em seu interior subtraídos (perda patrimonial confirmada).',
-    recomendacao: 'Revisar procedimentos operacionais de posicionamento da escolta e acondicionamento de cabos para evitar veículos da rede vulneráveis e sem vigilância durante trabalho em altura.'
-},
-'650':{ 
-    empresa:'Always', mes:'Outubro', nome:'650 • Obra Rifaina Nº 650-003 (PR Adventista - Noturna)', coord:[-23.6520,-46.7620], risco:'Crítico', cor:'#ef4444', ro:'Com RO (Furto e Ameaça)', temRO:true, corPin:'#1e3a8a',
-    historicoRisco: { meses: ['Setembro', 'Outubro', 'Novembro'], valores: [4, 4, 4] },
-    diagnosticoVistoria: 'Acompanhamento de frente noturna de retirada, esticamento e corte de cabos na via pública.',
-    detalheRO: 'Ocorrência em 23/10/2026 às 22h30: Dois veículos não identificados interceptaram a frente e subtraíram 4 pedaços de cabo. Ocupantes proferiram ameaças verbais aos agentes de segurança e manifestaram intenção de tomar a carga do caminhão. Ação contida sem confronto direto para preservação física.',
-    recomendacao: 'Manutenção de monitoramento reforçado em frentes noturnas vulneráveis, alocação de apoio operacional imediato e diretriz rigorosa de não confronto direto.'
-},
-'658':{ 
-    empresa:'Always', mes:'Outubro', nome:'658 • Obra Rifaina Guarulhos/Nazaré (Av. Coqueiral)', coord:[-23.451,-46.522], risco:'Alto', cor:'#f97316', ro:'Com Vistoria (Relatório 019/2026) - Sem RO', temRO:false, corPin:'#f97316',
-    historicoRisco: { meses: ['Setembro', 'Outubro', 'Novembro'], valores: [3, 3, 3] },
-    diagnosticoVistoria: 'Relatório de Vistoria 019/2026: Acompanhamento conjunto de escolta de cabos pelo agente Cláudio Farias Cardoso. Operação em área próxima a comunidade com efetivo reduzido por frente.',
-    detalheRO: 'Informação informada pelo colaborador Ricardo (Icomon) sobre subtração de segmento de cabo no caminhão na Av. Coqueiral (Sem emissão formal de RO pela Always para este evento específico).',
-    recomendacao: 'Reforço de vigilância patrimonial contínua nos veículos logísticos de transporte de cabos e comunicação imediata à supervisão de segurança.'
-},
-'656_2':{ 
-    empresa:'TRS', mes:'Outubro', nome:'656 • Rifaina / Quitaúna - Osasco Eq. 2 (Relatório 015/2026)', coord:[-23.530,-46.775], risco:'Médio', cor:'#eab308', ro:'Com RO (RO 015/2026)', temRO:true, corPin:'#1e3a8a',
-    historicoRisco: { meses: ['Setembro', 'Outubro', 'Novembro'], valores: [2, 2, 2] },
-    diagnosticoVistoria: 'Agente Márcio Jorge Melanda em escolta de cabos expostos na Rua Mãe Joana Zonca aguardando suporte logístico.',
-    detalheRO: 'RO 015/2026 emitido devido à vulnerabilidade por exposição de material em via pública.',
-    recomendacao: 'Manutenção da postura de vigilância ativa e presença constante do agente junto ao material até o efetivo carregamento.'
-},
-'659':{ 
-    empresa:'TRS', mes:'Outubro', nome:'659 • Rifaina / Guarulhos-Bonsucesso (Relatório 020/2026)', coord:[-23.435,-46.448], risco:'Crítico', cor:'#ef4444', ro:'Sem RO (Vistoria 020/2026)', temRO:false, corPin:'#ef4444',
-    historicoRisco: { meses: ['Setembro', 'Outubro', 'Novembro'], valores: [4, 4, 4] },
-    diagnosticoVistoria: 'Constatado agente Silvio Luis Mariz cochilando no interior do veículo de apoio durante proteção patrimonial da carga. Fadiga decorrente de atuação em outra operação na madrugada (Rifaina Brás). Caminhão estacionado em via de grande fluxo.',
-    detalheRO: 'Sem RO emitido (Registrado em Relatório de Vistoria 020/2026).',
-    recomendacao: 'Revisão imediata das escalas de trabalho, controle dos períodos de descanso entre jornadas e adoção de mecanismos de prevenção à fadiga.'
-},
-'663':{ 
-    empresa:'TRS', mes:'Outubro', nome:'663 • Rifaina / Guarulhos-Nazaré (Relatório 019/2026)', coord:[-23.448,-46.530], risco:'Médio', cor:'#eab308', ro:'Sem RO (Vistoria 019/2026)', temRO:false, corPin:'#eab308',
-    historicoRisco: { meses: ['Setembro', 'Outubro', 'Novembro'], valores: [2, 2, 2] },
-    diagnosticoVistoria: 'Agente Michael Tavares Santiago em escolta e vigilância de caminhões com cabos recolhidos na Rua São Bento Trairi. Operação próxima a comunidade com efetivo reduzido por frente de trabalho.',
-    detalheRO: 'Sem RO gerado no período.',
-    recomendacao: 'Manutenção da presença vigilante e contínua dos agentes junto aos veículos e acompanhamento integral do transbordo das cargas.'
-},
-'664_1':{ 
-    empresa:'TRS', mes:'Novembro', nome:'664 • Ermelino Matarazzo - 1Ag (RO 007/2026 - 07.11)', coord:[-23.4910,-46.4800], risco:'Alto', cor:'#f97316', ro:'Com RO (RO 007/2026)', temRO:true, corPin:'#1e3a8a',
-    historicoRisco: { meses: ['Setembro', 'Outubro', 'Novembro'], valores: [3, 3, 3] },
-    diagnosticoVistoria: 'Apenas Relatório de Ocorrência (RO) registrado. Atividade de corte e recolhimento de cabos em caminhão tipo sider com laterais abertas durante carregamento.',
-    detalheRO: 'RO 007/2026 (07/11/2026 às 15h16): Caminhão cercado por indivíduos com comportamento hostil visando a carga exposta. O agente Renato Cleber da Fontoura Nunes adotou procedimento defensivo preventivo (saque de armamento e verbalização), dispersando os envolvidos sem disparos. Motorista travou a cabine e deslocou o veículo para local seguro (CD Mauá) sem perda patrimonial.',
-    recomendacao: 'Reduzir a distância entre os pontos de corte e o caminhão, agilizar o recolhimento dos cabos na via pública e avaliar reforço de segurança em áreas críticas.'
-},
-'664_2':{ 
-    empresa:'TRS', mes:'Novembro', nome:'664 • Ermelino Matarazzo - 1Ag (RO 008/2026 - 12.11)', coord:[-23.4925,-46.4812], risco:'Alto', cor:'#f97316', ro:'Com RO (RO 008/2026)', temRO:true, corPin:'#1e3a8a',
-    historicoRisco: { meses: ['Setembro', 'Outubro', 'Novembro'], valores: [3, 3, 3] },
-    diagnosticoVistoria: 'Apenas Relatório de Ocorrência (RO) registrado. Grande quantidade de cabos puxados e cortados ao longo da via pública dificultando a visualização integral simultânea.',
-    detalheRO: 'RO 008/2026 (12/11/2026 às 16h50 - Rua Antônio de Freitas Toledo, 83): Agente de segurança Sátilo identificou tentativa de furto a cerca de 50 metros do caminhão. Realizou deslocamento e intervenção preventiva, fazendo os indivíduos evadirem antes da subtração. Apoio policial acionado compareceu ao local. Implantação de Agente Administrativo (ADM) definida a partir de 13/11.',
-    recomendacao: 'Manter reforço com profissional administrativo de apoio (ADM) e evitar o acúmulo de cabos cortados distantes do ponto de carregamento.'
-},
-'664_vis_024':{ 
-    empresa:'TRS', mes:'Novembro', nome:'664 • Ermelino Matarazzo - Subterrâneo (Vistoria 024/2026 - 16.11)', coord:[-23.4895,-46.4792], risco:'Alto', cor:'#f97316', ro:'Sem RO (Vistoria 024/2026)', temRO:false, corPin:'#f97316',
-    historicoRisco: { meses: ['Setembro', 'Outubro', 'Novembro'], valores: [3, 3, 3] },
-    diagnosticoVistoria: 'Relatório de Vistoria 024/2026 (16/11/2026 - Auditor Felipe Machado Lima): Fiscalização na Praça Salvador Sabaté, 817, Rua Boaventura Rodrigues da Silva e Av. Boturussu, 2204. Prestadores Anderson Cinacchi Gracetti (SEG - moto Honda CG 150 Titan DZM-5053) e Dorival Marques de Souza (ADM). Identificado desvio de função do agente ADM Dorival, alocado isoladamente para guarda estática de cabos cortados deixados na via pela equipe da VIVO, comprometendo a cobertura fotográfica obrigatória junto à frente principal.',
-    detalheRO: 'Sem emissão de Relatório de Ocorrência (RO) para esta visita técnica (registrado apenas via Relatório de Vistoria 024/2026).',
-    recomendacao: 'Reorientar a prestadora TR&S quanto às funções estritas do agente ADM (acompanhamento e registro fotográfico junto à equipe técnica) e alinhar com a VIVO o corte sincronizado com o caminhão de recolhimento.'
-},
-'669':{ 
-    empresa:'TRS', mes:'Novembro', nome:'669 • Capão Redondo - Aéreo (Relatório 023/2026 - 05.11)', coord:[-23.650,-46.770], risco:'Alto', cor:'#f97316', ro:'Sem RO (Vistoria 023/2026)', temRO:false, corPin:'#f97316',
-    historicoRisco: { meses: ['Setembro', 'Outubro', 'Novembro'], valores: [3, 3, 1] },
-    diagnosticoVistoria: 'Relatório 023/2026 (05.11.2026): Vistoria realizada pelo auditor Felipe Machado Lima na frente do Capão Redondo (Aéreo). Prestador Renan Vieira de Lacasa (Honda Fit cinza, placa NTI0E33). Constatou-se que o agente atuava com o braço direito imobilizado por gesso e tipoia (decorrente de acidente de motocicleta), limitando sua capacidade de resposta em emergências. Relato sobre presença não autorizada de indivíduo (Michael) no dia anterior. Paralisação temporária por chuvas (10h20 às 11h40).',
-    detalheRO: 'Sem emissão de Relatório de Ocorrência (RO) formal; ocorrências registradas no Relatório de Vistoria 023/2026.',
-    recomendacao: 'Avaliação imediata pela gestão e prestadora quanto à alocação de colaborador com limitação física em campo e reforço no controle de acesso de terceiros.'
-},
-'671_vis_025':{ 
-    empresa:'TRS', mes:'Novembro', nome:'671 • Parelheiros - Aéreo (Relatório 025/2026 - 18.11)', coord:[-23.7045,-46.7275], risco:'Alto', cor:'#f97316', ro:'Sem RO (Vistoria 025/2026)', temRO:false, corPin:'#f97316',
-    historicoRisco: { meses: ['Setembro', 'Outubro', 'Novembro'], valores: [3, 3, 3] },
-    diagnosticoVistoria: 'Relatório de Vistoria 025/2026 (18/11/2026 - Auditor Felipe Machado Lima): Fiscalização na Rua José Flávio Viana (Parelheiros - Aéreo) acompanhando equipe da VIVO e prestadores da TR&S Leddo dos Santos Aguiar (CPF 033.520.915-79) e Maria do Socorro de Oliveira Aguiar (CPF 907.715.164-87), com moto Honda Bros 160 Preta (placa UPX 9A79). Reforço da orientação sobre registros fotográficos dos técnicos na retirada dos cabos. Observado distanciamento e postura evasiva/suspeita do agente Leddo durante toda a abordagem, concentrando a interlocução na agente Maria do Socorro. Às 09h30, acompanhado o transbordo dos cabos para o caminhão de logística; visita encerrada às 10h00 com reporte imediato à gestão direta.',
-    detalheRO: 'Sem emissão de Relatório de Ocorrência (RO) formal para esta visita técnica (registrado via Relatório de Vistoria 025/2026 e comunicado imediato à gestão direta).',
-    recomendacao: 'Solicitar validação cadastral e funcional completa do agente Leddo dos Santos Aguiar junto à TR&S, notificar formalmente a prestadora sobre postura colaborativa e engajamento integral, e manter monitoramento direcionado nas próximas frentes.'
-},
-'637_vis_026':{ 
-    empresa:'TRS', mes:'Novembro', nome:'637 • Campo Limpo - Diurno (Relatório 026/2026 - 24.11)', coord:[-23.6478,-46.7595], risco:'Alto', cor:'#f97316', ro:'Sem RO (Vistoria 026/2026)', temRO:false, corPin:'#f97316',
-    historicoRisco: { meses: ['Setembro', 'Outubro', 'Novembro'], valores: [3, 3, 3] },
-    diagnosticoVistoria: 'Relatório de Vistoria 026/2026 (24/11/2026 - Auditor Felipe Machado Lima): Fiscalização iniciada às 09h35 na Rua Silvestre Rodrigues (DG) e deslocamento às 09h45 para Estrada de Itapecerica, nº 2415. Prestadores Elcio Santos de Freitas (CPF 076.231.098-71) e Dorival M. de Souza (CPF 075.360.408-65 - retorno ao DG às 09h50), com Chevrolet Onix Prata (placa EIA 7G24). Constatado que o agente Elcio não realizava registros fotográficos da retirada de cabos e não solicitou identificação formal nem comunicou nos canais operacionais o comparecimento de um prestador externo (que se apresentou como integrante da GIF às 10h30).',
-    detalheRO: 'Sem emissão de Relatório de Ocorrência (RO) formal para esta visita técnica (registrado via Relatório de Vistoria 026/2026 e reportado imediatamente à gestão direta).',
-    recomendacao: 'Reforçar a obrigatoriedade de registros fotográficos contínuos durante a retirada de cabos e exigir identificação formal imediata e comunicação aos canais operacionais diante da presença de terceiros ou visitantes.'
-},
-'669_vis_027':{ 
-    empresa:'TRS', mes:'Novembro', nome:'669 • Capão Redondo (Relatório 027/2026 - 24.11)', coord:[-23.6522,-46.7718], risco:'Controlado', cor:'#22c55e', ro:'Sem RO (Vistoria 027/2026)', temRO:false, corPin:'#22c55e',
-    historicoRisco: { meses: ['Setembro', 'Outubro', 'Novembro'], valores: [3, 3, 1] },
-    diagnosticoVistoria: 'Relatório de Vistoria 027/2026 (24/11/2026 - Auditor Felipe Machado Lima): Fiscalização iniciada às 11h00 na Av. Guarujá, nº 266 (equipe VIVO acompanhada por seguranças da TCC) e deslocamento às 11h10 para Rua João de Almada. Prestadores da TR&S Sidnei Natal Redondaro (CPF 251.524.898-56 - agente policial) e Bruno Luis Esteves (CPF 348.928.768-10 - agente administrativo), com Fiat Argo Cinza (placa UAD-9B73). Equipe atuando em total conformidade com os procedimentos operacionais, demonstrando conhecimento das diretrizes fotográficas e postura adequada, sem desvios ou riscos identificados (Classificação: Baixo / Controlado).',
-    detalheRO: 'Sem emissão de Relatório de Ocorrência (RO) formal; vistoria de acompanhamento sem intercorrências (Relatório 027/2026).',
-    recomendacao: 'Manter a rotina de registros fotográficos, preservar os procedimentos de identificação e controle de terceiros e dar continuidade ao padrão de acompanhamento observado.'
-},
-'600_1':{ 
-    empresa:'TRS', mes:'Setembro', nome:'600 • São Vicente Imigrantes (Aéreo - RO 001/2026)', coord:[-23.9675,-46.3850], risco:'Controlado', cor:'#22c55e', ro:'Com RO (RO 001/2026)', temRO:true, corPin:'#1e3a8a',
-    historicoRisco: { meses: ['Setembro', 'Outubro', 'Novembro'], valores: [1, 1, 1] },
-    diagnosticoVistoria: 'Trabalho em altura/aéreo verificado com procedimentos de ancoragem e amarração.',
-    detalheRO: 'RO 001/2026 preenchido.',
-    recomendacao: 'Inspecionar periodicamente os cintos de segurança e linhas de vida.'
-},
-'600_2':{ 
-    empresa:'TRS', mes:'Outubro', nome:'600 • São Vicente Imigrantes (Subterrâneo)', coord:[-23.9690,-46.3870], risco:'Controlado', cor:'#22c55e', ro:'Com RO (Subterrâneo)', temRO:true, corPin:'#1e3a8a',
-    historicoRisco: { meses: ['Setembro', 'Outubro', 'Novembro'], valores: [1, 1, 1] },
-    diagnosticoVistoria: 'Atividade subterrânea na região costeira com condições de solo e escoramento OK.',
-    detalheRO: 'RO de atividade subterrânea preenchido.',
-    recomendacao: 'Monitorar nível pluviométrico para prevenção de alagamentos na galeria.'
-}
+/* =====================================================================
+   1. CONFIGURAÇÃO
+   ===================================================================== */
+const RISCO = {
+  1:{n:'Controlado', c:'#22c55e'},
+  2:{n:'Médio',      c:'#eab308'},
+  3:{n:'Alto',       c:'#f97316'},
+  4:{n:'Crítico',    c:'#ef4444'}
+};
+const EMP = { TRS:{n:'TR&S', c:'#12A5DF'}, Always:{n:'Always', c:'#c4b5fd'} };
+const MESES = {1:'Janeiro',2:'Fevereiro',3:'Março',4:'Abril',5:'Maio',6:'Junho',7:'Julho',8:'Agosto',9:'Setembro',10:'Outubro',11:'Novembro',12:'Dezembro'};
+const MES_C = {1:'Jan',2:'Fev',3:'Mar',4:'Abr',5:'Mai',6:'Jun',7:'Jul',8:'Ago',9:'Set',10:'Out',11:'Nov',12:'Dez'};
+const ANO = 2026;
+
+const CATS = [
+  'Exposição logística / via pública',
+  'Rastreabilidade, medição e fotos',
+  'Cadastro, perfil e terceiros',
+  'Ausência de supervisão / efetivo único',
+  'Escala e substituição',
+  'Divergência de presença (TimeMark)',
+  'Aptidão física / fadiga',
+  'EPI e vestimenta',
+  'Documentação de segurança',
+  'Conduta da equipe da rede (VIVO)'
+];
+const C_VIVO='Conduta da equipe da rede (VIVO)';
+const C_LOG='Exposição logística / via pública', C_RAS='Rastreabilidade, medição e fotos', C_CAD='Cadastro, perfil e terceiros',
+      C_SUP='Ausência de supervisão / efetivo único', C_ESC='Escala e substituição', C_TIM='Divergência de presença (TimeMark)',
+      C_APT='Aptidão física / fadiga', C_EPI='EPI e vestimenta', C_DOC='Documentação de segurança';
+
+const OBRAS = {
+  '593':'Itapecerica da Serra',
+  '600':'São Vicente – Imigrantes',
+  '608':'Taboão da Serra (Takeuti)',
+  '609':'Chácara Santo Antônio',
+  '619':'Santo Amaro',
+  '631':'Ibirapuera (noturno)',
+  '632':'Tremembé',
+  '633':'Jardim Bonfiglioli',
+  '636':'Campo Limpo',
+  '637':'Campo Limpo – diurno',
+  '642':'Osasco – Rochdalle',
+  '646':'Jaraguá',
+  '649':'Adventista 11000DV',
+  '650':'Adventista – noturno',
+  '656':'Quitaúna – Osasco',
+  '658':'Guarulhos – Nazaré (Av. Coqueiral)',
+  '659':'Guarulhos – Bonsucesso',
+  '663':'Guarulhos – Nazaré',
+  '664':'Ermelino Matarazzo',
+  '669':'Capão Redondo',
+  '671':'Parelheiros',
+  '676':'Jd. Bonfiglioli – Jd. Jaqueline'
 };
 
-const dadosQualitativos = {
-    'all': {
-        inconsistencias: [
-            '1. Cerco Hostil, Tentativa de Subtração de Cabos e Recusa de Evacuação pela Equipe Técnica (Obra 676-003 Jd. Bonfiglioli/Vila Sônia - TR&S - RO 008/2026)',
-            '2. Roubo à Mão Armada de Veículo da Rede com Subtração de Cabos (Obra 649 Adventista - Always - RO 008/2026)',
-            '3. Subtração de Cabos e Ameaças em Operações Noturnas (Obra 650) e Desvio de Função de ADM (Obra 664 - Vistoria 024)',
-            '4. Alocação de Agente com Limitação Física / Braço Imobilizado (Obra 669 - Vistoria 023; Regularizado na Vistoria 027)',
-            '5. Fadiga Operacional e Excesso de Jornada em Operações Consecutivas (Obra 659)',
-            '6. Tentativas de Furto e Exposição de Carga em Ermelino Matarazzo (Obra 664 - TR&S - ROs 007 e 008)'
-        ],
-        mitigacoes: [
-            '• Proibição de Execução sem Cobertura Visual da Escolta e Acatamento Obrigatório de Evacuação (Obra 676-003)',
-            '• Redimensionamento de Efetivo em Áreas Críticas com Frente Dissociada do Caminhão de Logística',
-            '• Avaliação e Afastamento/Remanejamento de Agente com Restrição Médica/Física',
-            '• Guarda Dedicada e Vigilância Ativa em Veículos de Carga de Cabos',
-            '• Revisão de Escalas e Gerenciamento Rigoroso de Descanso entre Jornadas'
-        ]
-    },
-    'Always': {
-        inconsistencias: [
-            '1. Ocorrências Críticas de RO: Roubo Armado de Veículo/Cabos (Obra 649 - RO 008) e Subtração/Ameaça (Obra 650)',
-            '2. Relatório de Vistoria 019/2026 sem Emissão de RO Efetivo (Obra 658 - Av. Coqueiral)',
-            '3. Elevado Índice de Inconsistências Cadastrais em Campo (CPFs não validados)',
-            '4. Alinhamento Pendente de Instruções Fotográficas para Agentes Substitutos',
-            '5. Substituições de Escala sem Atualização Prévia de Canais Oficiais'
-        ],
-        mitigacoes: [
-            '• Redução Comprovada de Risco na Obra 608 após Substituição e Alinhamento dos Agentes',
-            '• Acionamento Preventivo de Apoio Operacional e Protocolo de Não Confronto',
-            '• Intensificação de Proteção Patrimonial de Caminhões de Carga de Cabos',
-            '• Validação Cadastral Prévia de CPF e Documentos antes da Liberação',
-            '• Reciclagem e Instrução Obrigatória de Agentes Substitutos'
-        ]
-    },
-    'TRS': {
-        inconsistencias: [
-            '1. Cerco Hostil, Tentativa de Subtração de Cabos e Recusa de Evacuação pela Equipe de Rede (Obra 676-003 Jd. Bonfiglioli - RO 008/2026)',
-            '2. Dissociação Geográfica entre Frente de Retirada e Caminhão sem Cobertura Visual Simultânea (Obra 676-003 - RO 008/2026)',
-            '3. Alocação de Agente com Braço Imobilizado (Obra 669 - Vistoria 023; Regularizado com Nova Equipe na Vistoria 027)',
-            '4. Fadiga Operacional e Sono em Posto de Trabalho (Rifaina 659)',
-            '5. Tentativas de Furto Contidas em Ermelino Matarazzo (Obra 664 - ROs 007 e 008)',
-            '6. Desvio de Função de Agente ADM (Obra 664 - Vistoria 024) e Falha de Registro Fotográfico/Acesso (Obra 637 - Vistoria 026)'
-        ],
-        mitigacoes: [
-            '• Alinhamento Junto à Contratante (VIVO) sobre Obrigatoriedade de Acatamento de Ordens de Evacuação (Obra 676-003)',
-            '• Proibição de Serviços sem Cobertura Visual da Escolta e Redimensionamento de Efetivo em Áreas Críticas (Obra 676-003)',
-            '• Regularização Comprovada na Obra 669 (Vistoria 027/2026 - Risco Reduzido para Baixo/Controlado)',
-            '• Controle Rigoroso de Jornadas, Descanso e Prevenção de Fadiga (Obra 659)',
-            '• Reorientação de Escopo do Agente ADM e Sincronização de Corte/Recolhimento (Obra 664 - Vistoria 024)'
-        ]
-    }
+/* =====================================================================
+   2. REGISTROS (1 linha = 1 vistoria ou 1 RO)
+   tipo: 'Vistoria' | 'RO'      evento: null | 'perda' | 'tentativa' | 'preventivo'
+   dia: null quando o relatório não traz data exata
+   pol / perfil / vest / inc: dados da planilha "Controle de Vistorias" (v14)
+     pol   = a obra possuía agente policial?      vest = agente com roupas adequadas?
+     perfil = área de segurança do agente         inc  = vistoria com inconsistência dos agentes?
+   ===================================================================== */
+const PM='Policial Militar (PM)', PMADM='PM + Apoio Administrativo (ADM)', PRIV='Segurança privada';
+const REG = [
+/* ----------------------------- SETEMBRO ----------------------------- */
+{id:'593', obra:'593', frente:'Frente única', emp:'Always', mes:9, dia:null, tipo:'Vistoria', doc:'Vistoria 001/2026', risco:4, evento:null,
+ pol:false, perfil:PRIV, vest:false, inc:true,
+ cat:[C_SUP,C_RAS,C_EPI], coord:[-23.731,-46.858],
+ diag:'Obra sem supervisão dedicada presencial (apenas acompanhamento remoto). Metragem dos cabos registrada só com base nas informações dos executores, sem validação independente. Agente J.L.L. sem colete refletivo obrigatório. Sem registros fotográficos periódicos no grupo oficial. Relato de um Onix preto da executora fazendo rondas sem identificação operacional.',
+ ro:null,
+ rec:'Alocar supervisor fixo em campo, exigir colete refletivo e paralisar temporariamente as atividades até a regularização documental de segurança.'},
+
+{id:'609', obra:'609', frente:'Equipe 2', emp:'Always', mes:9, dia:null, tipo:'Vistoria', doc:'Vistoria (s/ nº)', risco:4, evento:null,
+ pol:false, perfil:PRIV, vest:true, inc:true,
+ cat:[C_ESC,C_CAD,C_SUP,C_LOG], coord:[-23.641,-46.695],
+ diag:'Agente escalado (M.V.S.O.) substituído por outro profissional sem registro ou comunicação no grupo operacional. Agente A.P.P. não soube informar a empresa à qual estava vinculado. Sem supervisor dedicado da VIVO. O agente se afastava da frente para acompanhar o transbordo até o caminhão, deixando a área sem monitoramento.',
+ ro:null,
+ rec:'Formalizar substituições na escala, confirmar o vínculo dos agentes com a prestadora e manter vigilância na frente durante o transbordo.'},
+
+{id:'619', obra:'619', frente:'Frente única', emp:'Always', mes:9, dia:null, tipo:'Vistoria', doc:'Vistoria (s/ nº)', risco:1, evento:null,
+ pol:false, perfil:PRIV, vest:true, inc:true,
+ cat:[C_SUP,C_CAD,C_LOG], coord:[-23.656,-46.696],
+ diag:'Responsável indicado ausente durante a execução (compareceria só ao fim, para a escolta final). Veículo registrado no talão operacional não estava no local. Agente M.R.L. não soube identificar a empresa para a qual prestava serviço. Cabos transportados por caminhonete S10 em vez do caminhão padrão.',
+ ro:null,
+ rec:'Garantir o responsável presente durante toda a obra, o veículo do talão no local e o transporte dos cabos no caminhão padrão.'},
+
+{id:'608_s1', obra:'608', frente:'Frente única', emp:'Always', mes:9, dia:24, tipo:'Vistoria', doc:'Vistoria (s/ nº)', risco:3, evento:null,
+ pol:false, perfil:PRIV, vest:true, inc:true,
+ cat:[C_TIM], coord:[-23.623,-46.785],
+ diag:'Divergência entre o horário das fotos enviadas via TimeMark pelo agente G.B.S. e sua presença física: 41 minutos entre o primeiro registro (07h41) e a chegada constatada (08h22), e 10 minutos no segundo registro (08h12).',
+ ro:null,
+ rec:'Apurar a divergência de horário e validar os registros TimeMark contra a presença física.'},
+
+{id:'608_s2', obra:'608', frente:'Frente única', emp:'Always', mes:9, dia:25, tipo:'Vistoria', doc:'Vistoria (s/ nº)', risco:3, evento:null,
+ pol:false, perfil:PRIV, vest:true, inc:true,
+ cat:[C_TIM], coord:[-23.6235,-46.7855],
+ diag:'Reincidência: o agente G.B.S. enviou fotos às 07h49 (com horário registrado de 07h40) e às 08h10, mas chegou fisicamente ao DG apenas às 08h24.',
+ ro:null,
+ rec:'Auditoria presencial e checklist obrigatório de início de jornada.'},
+
+{id:'633', obra:'633', frente:'Frente única', emp:'TRS', mes:9, dia:null, tipo:'Vistoria', doc:'Vistoria (s/ nº)', risco:1, evento:null,
+ pol:true, perfil:PM, vest:true, inc:false,
+ cat:[], coord:[-23.574,-46.724],
+ diag:'Sem inconsistências operacionais, desvios de conduta, falhas de comunicação ou descumprimento das orientações.',
+ ro:null,
+ rec:'Manter o padrão de atuação observado.'},
+
+{id:'646_s1', obra:'646', frente:'Subterrânea', emp:'TRS', mes:9, dia:null, tipo:'Vistoria', doc:'Vistoria (s/ nº)', risco:1, evento:null,
+ pol:true, perfil:PM, vest:true, inc:false,
+ cat:[], coord:[-23.4425,-46.7325],
+ diag:'Equipe (agentes F.C. e L.M.L.S.) sem inconsistências operacionais, desvios de conduta ou não conformidades.',
+ ro:null,
+ rec:'Manter o padrão de atuação observado.'},
+
+{id:'646_s2', obra:'646', frente:'1AG – Subterrânea', emp:'TRS', mes:9, dia:null, tipo:'Vistoria', doc:'Vistoria (s/ nº)', risco:1, evento:null,
+ pol:true, perfil:PM, vest:true, inc:false,
+ cat:[], coord:[-23.4445,-46.7345],
+ diag:'Agente R.V.L. sem inconsistências na escolta ou na execução das atividades acompanhadas.',
+ ro:null,
+ rec:'Manter o padrão de atuação observado.'},
+
+{id:'600_1', obra:'600', frente:'Aéreo', emp:'TRS', mes:9, dia:null, tipo:'RO', doc:'RO 001/2026', risco:1, evento:'preventivo',
+ cat:[], coord:[-23.9675,-46.3850],
+ diag:'Trabalho em altura com procedimentos de ancoragem e amarração verificados.',
+ ro:'RO 001/2026 preenchido.',
+ rec:'Inspeção periódica de cintos e linhas de vida.'},
+
+/* ----------------------------- OUTUBRO ----------------------------- */
+{id:'631', obra:'631', frente:'R. Estados Unidos, 548', emp:'TRS', mes:10, dia:null, tipo:'RO', doc:'RO (s/ nº)', risco:1, evento:'preventivo',
+ cat:[], coord:[-23.5682,-46.6631],
+ diag:'Trabalho noturno monitorado com acompanhamento técnico presencial.',
+ ro:'RO elaborado e validado para acompanhamento da atividade noturna.',
+ rec:'Manter o protocolo noturno, com atenção à iluminação do canteiro e à sinalização viária.'},
+
+{id:'632', obra:'632', frente:'Frente única', emp:'TRS', mes:10, dia:null, tipo:'Vistoria', doc:'Vistoria 021/2026', risco:2, evento:null,
+ pol:true, perfil:PM, vest:true, inc:false,
+ cat:[C_RAS,C_LOG], coord:[-23.472,-46.612],
+ diag:'Nenhuma inconsistência na atuação da agente C. Pontos externos à segurança: resistência da equipe técnica da VIVO aos registros fotográficos e furgão de transporte sem ajudante de carga e sem sistema de lacração.',
+ ro:null,
+ rec:'Exigir da VIVO o cumprimento das diretrizes fotográficas e a lacração do furgão.'},
+
+{id:'636', obra:'636', frente:'Frente diurna', emp:'TRS', mes:10, dia:null, tipo:'Vistoria', doc:'Vistoria (s/ nº)', risco:3, evento:null,
+ cat:[C_SUP], coord:[-23.649,-46.758],
+ diag:'Risco alto por vulnerabilidades operacionais e exposição em área externa, operando sem RO (registro da V8.15, sem correspondência na planilha de controle).',
+ ro:null,
+ rec:'Intensificar a fiscalização presencial e garantir acompanhamento integral da equipe.'},
+
+{id:'636_eq2', obra:'636', frente:'EQ2 – noturno', emp:'TRS', mes:10, dia:null, tipo:'Vistoria', doc:'Vistoria (s/ nº)', risco:1, evento:null,
+ pol:true, perfil:PM, vest:true, inc:false,
+ cat:[], coord:[-23.6495,-46.7585],
+ diag:'Agentes J.A.S. e G.M.A. sem inconsistências operacionais, desvios de procedimento ou não conformidades.',
+ ro:null,
+ rec:'Manter o padrão de atuação observado.'},
+
+{id:'642_a', obra:'642', frente:'Equipe 2', emp:'Always', mes:10, dia:null, tipo:'Vistoria', doc:'Vistoria (s/ nº)', risco:2, evento:null,
+ pol:false, perfil:PRIV, vest:true, inc:true,
+ cat:[C_RAS,C_SUP,C_CAD], coord:[-23.5215,-46.7855],
+ diag:'Equipe da VIVO sem o carrinho de metragem dos cabos, sem aviso prévio nos canais oficiais. Sem supervisão dedicada da VIVO (orientações vindas de técnicos diferentes). Postura do agente J.C.T.P. gerou dúvidas sobre a compatibilidade com o perfil esperado. Agentes: D.S.N. e J.C.T.P.',
+ ro:null,
+ rec:'Validar o perfil funcional do agente J.C.T.P. e exigir comunicação prévia de mudanças na medição.'},
+
+{id:'642_b', obra:'642', frente:'Equipe 1', emp:'Always', mes:10, dia:null, tipo:'Vistoria', doc:'Vistoria (s/ nº)', risco:2, evento:null,
+ pol:false, perfil:PRIV, vest:true, inc:true,
+ cat:[C_LOG,C_CAD,C_RAS], coord:[-23.5185,-46.7825],
+ diag:'Desvio de função: o agente K.A. relatou já ter recolhido cabos para apoiar a logística, comprometendo a vigilância da carga. Postura do agente R.A.C.F. gerou dúvidas sobre o perfil esperado para escolta. Metragem consolidada só ao fim da jornada.',
+ ro:null,
+ rec:'Coibir o desvio de função dos agentes no recolhimento de cabos e validar o perfil do agente R.A.C.F.'},
+
+{id:'642_3', obra:'642', frente:'EQ3 – 1AG', emp:'Always', mes:10, dia:null, tipo:'Vistoria', doc:'Vistoria 016/2026', risco:2, evento:null,
+ pol:false, perfil:PRIV, vest:true, inc:true,
+ cat:[C_ESC,C_RAS], coord:[-23.524,-46.788],
+ diag:'Agente W.D. atuando no lugar de E.T. sem atualização prévia da escala e com dados desatualizados no grupo oficial. Desconhecia a diretriz de fotos de fios pendurados ou arrebentados.',
+ ro:null,
+ rec:'Instrução obrigatória de agentes substitutos antes da alocação e validação prévia de escala.'},
+
+{id:'642_2', obra:'642', frente:'Equipe 2', emp:'Always', mes:10, dia:null, tipo:'Vistoria', doc:'Vistoria 017/2026', risco:2, evento:null,
+ pol:false, perfil:PRIV, vest:true, inc:true,
+ cat:[C_CAD], coord:[-23.521,-46.785],
+ diag:'Agente J.C.T.P. continua alocado na escolta (agora com E.A.S.), mantendo a pendência de validação dos requisitos funcionais questionados na vistoria anterior.',
+ ro:null,
+ rec:'Always deve confirmar e regularizar o cadastro funcional do agente J.C.T.P.'},
+
+{id:'642_1', obra:'642', frente:'Equipe 1 – Rua Cisne', emp:'Always', mes:10, dia:null, tipo:'Vistoria', doc:'Vistoria 018/2026', risco:1, evento:null,
+ pol:false, perfil:PRIV, vest:true, inc:false,
+ cat:[], coord:[-23.518,-46.782],
+ diag:'Via estreita exigiu separação perimetral: caminhão em rua adjacente sob guarda do agente V.R.S., enquanto o agente K.A. acompanhava os técnicos. Sem divergências cadastrais, falhas de postura ou de rotina.',
+ ro:null,
+ rec:'Manter a adaptação tática em vias estreitas.'},
+
+{id:'600_v', obra:'600', frente:'Frente única', emp:'TRS', mes:10, dia:null, tipo:'Vistoria', doc:'Vistoria (s/ nº)', risco:1, evento:null,
+ pol:true, perfil:PM, vest:true, inc:false,
+ cat:[], coord:[-23.968,-46.386],
+ diag:'Agentes P.S. e T.M. sem inconsistências operacionais, desvios de procedimento ou não conformidades.',
+ ro:null,
+ rec:'Manter o padrão de atuação observado.'},
+
+{id:'600_2', obra:'600', frente:'Subterrâneo', emp:'TRS', mes:10, dia:null, tipo:'RO', doc:'RO (s/ nº)', risco:1, evento:'preventivo',
+ cat:[], coord:[-23.9690,-46.3870],
+ diag:'Atividade subterrânea em região costeira; solo e escoramento adequados.',
+ ro:'RO de atividade subterrânea preenchido.',
+ rec:'Monitorar nível pluviométrico para prevenir alagamento da galeria.'},
+
+{id:'646_1', obra:'646', frente:'Subterrâneo', emp:'TRS', mes:10, dia:null, tipo:'RO', doc:'RO (s/ nº)', risco:1, evento:'preventivo',
+ cat:[], coord:[-23.442,-46.732],
+ diag:'Atividade subterrânea de alta complexidade supervisionada.',
+ ro:'RO de espaço confinado preenchido corretamente.',
+ rec:'Manter controle de ventilação, detecção de gases e comunicação via rádio.'},
+
+{id:'646_2', obra:'646', frente:'Equipe 2', emp:'TRS', mes:10, dia:null, tipo:'RO', doc:'RO 004/2026', risco:1, evento:'preventivo',
+ cat:[], coord:[-23.445,-46.735],
+ diag:'Equipe em conformidade, com supervisão presencial atuante.',
+ ro:'RO 004/2026 emitido e validado.',
+ rec:'Manter o Diálogo Diário de Segurança (DDS).'},
+
+{id:'650_v', obra:'650', frente:'Noturna', emp:'TRS', mes:10, dia:null, tipo:'Vistoria', doc:'Vistoria (s/ nº)', risco:1, evento:null,
+ pol:true, perfil:PM, vest:true, inc:false,
+ cat:[], coord:[-23.6525,-46.7625],
+ diag:'Agentes R.D. e A.P.C. sem inconsistências operacionais ou de conduta. Apenas relato informal sobre um grupo de WhatsApp paralelo, não homologado.',
+ ro:null,
+ rec:'Centralizar a comunicação apenas nos canais oficiais.'},
+
+{id:'650', obra:'650', frente:'Noturna', emp:'TRS', mes:10, dia:23, tipo:'RO', doc:'RO (s/ nº)', risco:4, evento:'perda',
+ resumo:'Furto de 4 segmentos de cabo com ameaça aos agentes',
+ cat:[C_LOG], coord:[-23.6520,-46.7620],
+ diag:'Frente noturna de retirada, esticamento e corte de cabos em via pública.',
+ ro:'23/10, 22h30: dois veículos interceptaram a frente e levaram 4 pedaços de cabo. Ocupantes ameaçaram os agentes e manifestaram intenção de tomar a carga do caminhão. Ação contida sem confronto.',
+ rec:'Monitoramento reforçado em frentes noturnas, apoio operacional imediato e diretriz de não confronto.'},
+
+{id:'649_out', obra:'649', frente:'1AG – Aérea', emp:'Always', mes:10, dia:null, tipo:'Vistoria', doc:'Vistoria 014/2026', risco:2, evento:null,
+ pol:false, perfil:PRIV, vest:true, inc:true,
+ cat:[C_CAD], coord:[-23.6552,-46.7712],
+ diag:'CPF informado em campo pelo agente R.S.N. não foi validado no cadastro da gestão. Postura distante e pouco interativa até o início do acompanhamento direto.',
+ ro:null,
+ rec:'Regularização cadastral imediata junto à Always antes de novas liberações.'},
+
+{id:'656_2', obra:'656', frente:'EQ2 – R. Mãe Joana Zonca', emp:'TRS', mes:10, dia:null, tipo:'Vistoria', doc:'Vistoria 015/2026', risco:2, evento:null,
+ pol:true, perfil:PM, vest:true, inc:false,
+ cat:[C_LOG], coord:[-23.530,-46.775],
+ diag:'Agente M.J.M. sem divergências cadastrais ou falhas de postura, em escolta de cabos expostos em via pública aguardando suporte logístico.',
+ ro:null,
+ rec:'Manter vigilância ativa junto ao material até o carregamento.'},
+
+{id:'663', obra:'663', frente:'R. São Bento Trairi', emp:'TRS', mes:10, dia:null, tipo:'Vistoria', doc:'Vistoria 019/2026', risco:2, evento:null,
+ pol:true, perfil:PM, vest:true, inc:false,
+ cat:[C_LOG], coord:[-23.448,-46.530],
+ diag:'Vistoria conjunta com a obra 658. Agente M.T.S. em escolta de caminhões com cabos recolhidos, sem inconsistências. Operação próxima a comunidade com efetivo reduzido por frente.',
+ ro:null,
+ rec:'Presença contínua junto aos veículos e acompanhamento integral do transbordo.'},
+
+{id:'658', obra:'658', frente:'Av. Coqueiral', emp:'TRS', mes:10, dia:null, tipo:'Vistoria', doc:'Vistoria 019/2026', risco:3, evento:'perda',
+ pol:true, perfil:PM, vest:true, inc:false,
+ resumo:'Subtração de segmento de cabo do caminhão (sem RO formal)',
+ cat:[C_LOG,C_DOC], coord:[-23.451,-46.522],
+ diag:'Vistoria conjunta com a obra 663. Agente C.F.C. em escolta de cabos, sem inconsistências de conduta. Operação próxima a comunidade, com efetivo reduzido por frente.',
+ ro:'Colaborador da Icomon informou subtração de segmento de cabo no caminhão na Av. Coqueiral. Não houve emissão de RO para o evento.',
+ rec:'Vigilância contínua nos veículos de transporte de cabos e emissão formal de RO para toda subtração.'},
+
+{id:'659', obra:'659', frente:'Frente única', emp:'TRS', mes:10, dia:null, tipo:'Vistoria', doc:'Vistoria 020/2026', risco:4, evento:null,
+ pol:true, perfil:PM, vest:true, inc:true,
+ cat:[C_APT,C_SUP], coord:[-23.435,-46.448],
+ diag:'Agente S.L.M. encontrado cochilando no veículo de apoio durante a proteção de um caminhão carregado de fios, por fadiga após jornada contínua desde a madrugada. Caminhão em via de grande fluxo, com efetivo único.',
+ ro:null,
+ rec:'Revisar escalas, controlar descanso entre jornadas e adotar prevenção à fadiga.'},
+
+/* ----------------------------- NOVEMBRO ----------------------------- */
+{id:'608_nov', obra:'608', frente:'Frente única', emp:'Always', mes:11, dia:4, tipo:'Vistoria', doc:'Vistoria 022/2026', risco:1, evento:null,
+ cat:[], coord:[-23.626,-46.788],
+ diag:'Atividades em conformidade. Agentes C.E.J.C. e R.A.C.F. desempenhando adequadamente retirada e escolta, com pleno conhecimento dos procedimentos fotográficos.',
+ ro:null,
+ rec:'Manter supervisão ativa e cumprimento contínuo dos padrões operacionais.'},
+
+{id:'669_v23', obra:'669', frente:'Aéreo', emp:'TRS', mes:11, dia:5, tipo:'Vistoria', doc:'Vistoria 023/2026', risco:3, evento:null,
+ pol:true, perfil:PM, vest:true, inc:true,
+ cat:[C_APT,C_SUP,C_CAD], coord:[-23.650,-46.770],
+ diag:'Agente R.V.L. em campo com limitação física temporária que reduz a capacidade de pronta resposta, condução e escolta, sendo o efetivo único na obra. Relato de terceiro não anunciado no dia anterior se apresentando como colaborador da GIF. Paralisação por chuva (10h20–11h40).',
+ ro:null,
+ rec:'Avaliar a alocação de colaborador com limitação física e reforçar o controle de acesso de terceiros.'},
+
+{id:'664_ro7', obra:'664', frente:'Aéreo – 1 agente', emp:'TRS', mes:11, dia:7, tipo:'RO', doc:'RO 007/2026', risco:3, evento:'tentativa',
+ resumo:'Caminhão cercado por grupo hostil; contido sem perda',
+ cat:[C_LOG], coord:[-23.4910,-46.4800],
+ diag:'Corte e recolhimento de cabos em caminhão sider com laterais abertas durante o carregamento.',
+ ro:'07/11, 15h16: caminhão cercado por indivíduos hostis visando a carga. O agente R.C.F.N. adotou postura defensiva (saque e verbalização) e dispersou o grupo sem disparos. Motorista levou o veículo ao CD Mauá sem perda.',
+ rec:'Reduzir a distância entre pontos de corte e caminhão e agilizar o recolhimento.'},
+
+{id:'664_ro8', obra:'664', frente:'Aéreo – 1 agente', emp:'TRS', mes:11, dia:12, tipo:'RO', doc:'RO 008/2026', risco:3, evento:'tentativa',
+ resumo:'Tentativa de furto a 50 m do caminhão; evadidos antes da subtração',
+ cat:[C_LOG], coord:[-23.4925,-46.4812],
+ diag:'Grande quantidade de cabos cortados ao longo da via, impedindo visualização integral.',
+ ro:'12/11, 16h50 (R. Antônio de Freitas Toledo, 83): agente S. identificou tentativa de furto a cerca de 50 m do caminhão e interveio; os indivíduos fugiram antes da subtração. Polícia compareceu. Agente ADM implantado a partir de 13/11.',
+ rec:'Manter o ADM de apoio e evitar acúmulo de cabos cortados longe do ponto de carregamento.'},
+
+{id:'649_nov', obra:'649', frente:'1AG – Aérea', emp:'Always', mes:11, dia:14, tipo:'RO', doc:'RO 008/2026', risco:4, evento:'perda',
+ resumo:'Roubo à mão armada do veículo da rede; cabos subtraídos',
+ cat:[C_LOG], coord:[-23.6565,-46.7725],
+ diag:'Retirada aérea de cabos com a escolta posicionada junto ao caminhão, em ponto distinto do veículo de apoio da rede.',
+ ro:'14/11, 11h00: com os técnicos em altura, um indivíduo armado anunciou assalto e levou o automóvel da equipe da rede usado para acondicionar cabos. PM acionada. Veículo localizado depois, mas sem os cabos — perda patrimonial confirmada.',
+ rec:'Revisar posicionamento da escolta e acondicionamento de cabos para não deixar veículos da rede sem vigilância durante trabalho em altura.'},
+
+{id:'664_v24', obra:'664', frente:'Subterrâneo', emp:'TRS', mes:11, dia:16, tipo:'Vistoria', doc:'Vistoria 024/2026', risco:3, evento:null,
+ pol:true, perfil:PMADM, vest:true, inc:true,
+ cat:[C_LOG,C_RAS], coord:[-23.4895,-46.4792],
+ diag:'Desvio de função e fracionamento da equipe: o agente ADM D.M.S. ficou isolado na guarda estática de cabos deixados na via pela VIVO, enquanto a frente ativa (agente A.C.G., PM) seguia sem cobertura fotográfica sistemática.',
+ ro:null,
+ rec:'Reorientar a TR&S sobre a função do ADM e alinhar com a VIVO o corte sincronizado com o caminhão.'},
+
+{id:'671', obra:'671', frente:'Aéreo – R. José Flávio Viana', emp:'TRS', mes:11, dia:18, tipo:'Vistoria', doc:'Vistoria 025/2026', risco:3, evento:null,
+ pol:true, perfil:PM, vest:true, inc:true,
+ cat:[C_CAD], coord:[-23.7045,-46.7275],
+ diag:'O agente L.S.A. evitou contato direto com a auditoria e permaneceu distante e evasivo durante toda a orientação, concentrando a interlocução na agente M.S.O.A. Transbordo acompanhado às 09h30; reporte imediato à gestão.',
+ ro:null,
+ rec:'Validação cadastral e funcional completa do agente L.S.A., notificação formal à TR&S e monitoramento direcionado.'},
+
+{id:'637', obra:'637', frente:'Estr. de Itapecerica, 2415', emp:'TRS', mes:11, dia:24, tipo:'Vistoria', doc:'Vistoria 026/2026', risco:3, evento:null,
+ pol:true, perfil:PMADM, vest:true, inc:true,
+ cat:[C_RAS,C_CAD], coord:[-23.6478,-46.7595],
+ diag:'O agente E.S.F. não fazia registros fotográficos periódicos da retirada de cabos. Um prestador que se apresentou como integrante da GIF chegou sem identificação formal, e a equipe não pediu identificação nem comunicou nos canais oficiais.',
+ ro:null,
+ rec:'Exigir registros fotográficos contínuos e identificação formal e comunicação imediata da presença de terceiros.'},
+
+{id:'669_v27', obra:'669', frente:'Av. Guarujá / R. João de Almada', emp:'TRS', mes:11, dia:24, tipo:'Vistoria', doc:'Vistoria 027/2026', risco:1, evento:null,
+ pol:true, perfil:PM, vest:true, inc:false,
+ cat:[], coord:[-23.6522,-46.7718],
+ diag:'Nova equipe (agentes S.N.R. e B.L.E.) em total conformidade: domínio das diretrizes fotográficas e postura adequada, sem desvios.',
+ ro:null,
+ rec:'Manter a rotina de registros fotográficos e o controle de terceiros.'},
+
+/* ----------------------------- DEZEMBRO ----------------------------- */
+{id:'676_ro', obra:'676', frente:'Tv. Negra Zeferina – Vila Sônia (Jd. Jaqueline)', emp:'TRS', mes:12, dia:2, tipo:'RO', doc:'RO 008/2026', risco:4, evento:'tentativa',
+ resumo:'Equipe cercada por populares em viela; tentativa de subtração de cabos, sem perda; equipe da rede recusou evacuar',
+ cat:[C_LOG,C_SUP,C_VIVO], coord:[-23.5905,-46.7575],
+ diag:'Retirada de cabos em viela de acesso à comunidade, área de elevado risco patrimonial e à integridade física. Cabos dispostos no solo e caminhão de logística estacionado em outro ponto (R. Sebastião Gonçalves, 37 – Vila Albano), com um único agente de segurança para cobrir carga, veículo e equipe.',
+ ro:'02/12, 10h00: populares cercaram a equipe na viela e tentaram levar os cabos do solo. O agente C. interveio e mediou o conflito, mas o risco persistiu. O agente e a fiscal da VIVO (P.) ordenaram a evacuação imediata; a equipe de rede recusou-se e continuou a retirada. O agente se posicionou junto à fiscal e ao caminhão, sem campo de visão sobre a equipe. Sem perda patrimonial consumada até o registro. Supervisor de segurança da TR&S comunicado.',
+ rec:'Alinhar com a VIVO a obrigatoriedade de acatar ordens de evacuação da segurança e da fiscalização, proibir serviços em pontos sem cobertura visual da escolta e redimensionar o efetivo em áreas críticas com frente de trabalho separada do caminhão.'}
+];
+
+/* =====================================================================
+   3. AÇÕES RECOMENDADAS  (evid = o que vistorias posteriores já mostraram)
+   ===================================================================== */
+const ACOES = [
+ {obra:'593', emp:'Always', mes:9,  origem:'Vistoria 001/2026', acao:'Alocar supervisor fixo, exigir colete refletivo e paralisar até regularização documental'},
+ {obra:'609', emp:'Always', mes:9,  origem:'Vistoria set/26',   acao:'Formalizar substituições na escala e confirmar o vínculo dos agentes com a prestadora'},
+ {obra:'619', emp:'Always', mes:9,  origem:'Vistoria set/26',   acao:'Garantir responsável presente durante toda a obra e transporte de cabos no caminhão padrão'},
+ {obra:'608', emp:'Always', mes:9,  origem:'Vistorias 24 e 25/09', acao:'Apurar divergência de horário TimeMark x presença física e instituir checklist de início de jornada', evid:'Vistoria 022/2026 (04/11) já mostra risco Controlado'},
+ {obra:'642', emp:'Always', mes:10, origem:'Vistoria out/26 (Eq. 1)', acao:'Coibir desvio de função dos agentes no recolhimento de cabos'},
+ {obra:'642', emp:'Always', mes:10, origem:'Vistoria 017/2026', acao:'Validar perfil funcional e cadastro do agente J.C.T.P.'},
+ {obra:'642', emp:'Always', mes:10, origem:'Vistoria 016/2026', acao:'Instrução obrigatória de agentes substitutos antes da alocação'},
+ {obra:'649', emp:'Always', mes:10, origem:'Vistoria 014/2026', acao:'Validação cadastral do prestador antes de novas liberações'},
+ {obra:'649', emp:'Always', mes:11, origem:'RO 008/2026',       acao:'Revisar posicionamento da escolta e acondicionamento de cabos em trabalho em altura'},
+ {obra:'650', emp:'TRS',    mes:10, origem:'RO 23/10',          acao:'Reforço em frentes noturnas e protocolo de não confronto'},
+ {obra:'658', emp:'TRS',    mes:10, origem:'Vistoria 019/2026', acao:'Guarda contínua dos caminhões e emissão formal de RO para a subtração'},
+ {obra:'632', emp:'TRS',    mes:10, origem:'Vistoria 021/2026', acao:'Cumprimento das diretrizes fotográficas pela VIVO e lacração do furgão'},
+ {obra:'636', emp:'TRS',    mes:10, origem:'Vistoria out/26',   acao:'Intensificar fiscalização presencial'},
+ {obra:'659', emp:'TRS',    mes:10, origem:'Vistoria 020/2026', acao:'Revisão de escalas e controle de descanso entre jornadas'},
+ {obra:'663', emp:'TRS',    mes:10, origem:'Vistoria 019/2026', acao:'Presença contínua junto aos veículos durante o transbordo'},
+ {obra:'664', emp:'TRS',    mes:11, origem:'RO 008/2026',       acao:'Implantar agente ADM de apoio', evid:'ADM implantado em 13/11; a Vistoria 024 encontrou o ADM em desvio de função'},
+ {obra:'664', emp:'TRS',    mes:11, origem:'Vistoria 024/2026', acao:'Reorientar função do ADM e sincronizar corte com o caminhão (VIVO)'},
+ {obra:'669', emp:'TRS',    mes:11, origem:'Vistoria 023/2026', acao:'Remanejar agente com limitação física e reforçar controle de terceiros', evid:'Vistoria 027/2026 já mostra nova equipe e risco Controlado'},
+ {obra:'671', emp:'TRS',    mes:11, origem:'Vistoria 025/2026', acao:'Validação cadastral do agente L.S.A. e notificação formal à TR&S'},
+ {obra:'637', emp:'TRS',    mes:11, origem:'Vistoria 026/2026', acao:'Registros fotográficos contínuos e identificação formal de terceiros'},
+ {obra:'676', emp:'TRS',    mes:12, origem:'RO 008/2026 (02/12)', acao:'Alinhar com a VIVO a obrigatoriedade de acatar ordens de evacuação emitidas pela segurança e pela fiscalização'},
+ {obra:'676', emp:'TRS',    mes:12, origem:'RO 008/2026 (02/12)', acao:'Proibir serviços sem cobertura visual da escolta e reforçar o efetivo em áreas críticas com frente separada do caminhão'}
+];
+
+/* =====================================================================
+   4. LÓGICA
+   ===================================================================== */
+const state = {mes:'all', emp:'all', tipo:'all', pol:'all', obra:'all'};
+const pad = n => String(n).padStart(2,'0');
+const sortKey = r => r.mes*100 + (r.dia||0);
+const dataFmt = r => r.dia ? `${pad(r.dia)}/${pad(r.mes)}` : `${MES_C[r.mes]}/${String(ANO).slice(2)}`;
+const chip = v => `<span class="chip r${v}">${RISCO[v].n}</span>`;
+const nomeObra = o => `${o} · ${OBRAS[o]||''}`;
+const empName = e => EMP[e].n;
+
+function filtrar({ignoraMes=false, ignoraObra=false}={}){
+  return REG.filter(r =>
+    (ignoraMes || state.mes==='all' || r.mes===+state.mes) &&
+    (state.emp==='all' || r.emp===state.emp) &&
+    (state.tipo==='all' || r.tipo===state.tipo) &&
+    (state.pol==='all' || (r.pol!=null && r.pol===(state.pol==='sim'))) &&
+    (ignoraObra || state.obra==='all' || r.obra===state.obra));
+}
+function agrupar(recs){
+  const m = {};
+  recs.forEach(r => (m[r.obra] = m[r.obra] || []).push(r));
+  return m;
+}
+/* status atual: registro(s) mais recente(s); empate -> pior risco */
+function statusAtual(recs){
+  if(!recs || !recs.length) return null;
+  const k = Math.max(...recs.map(sortKey));
+  const ult = recs.filter(r => sortKey(r)===k);
+  return ult.reduce((a,b) => b.risco > a.risco ? b : a);
+}
+/* vistorias com dados de perfil policial, contadas uma vez por documento
+   (ex.: a Vistoria 019/2026 cobriu as obras 663 e 658 e conta como 1) */
+function vistoriasPol(recs){
+  const m = new Map();
+  recs.filter(r=>r.tipo==='Vistoria' && r.pol!=null).forEach(r=>{
+    const k = /s\/ nº/.test(r.doc) ? r.id : r.doc;
+    if(!m.has(k)) m.set(k, r);
+  });
+  return [...m.values()];
+}
+const pct = (a,b) => b ? Math.round(a/b*100) : 0;
+function acoesFiltradas(){
+  const obPol = state.pol==='all' ? null : new Set(filtrar({ignoraObra:true}).map(r=>r.obra));
+  return ACOES.filter(a =>
+    (!obPol || obPol.has(a.obra)) &&
+    (state.mes==='all' || a.mes===+state.mes) &&
+    (state.emp==='all' || a.emp===state.emp) &&
+    (state.tipo==='all' || a.origem.startsWith(state.tipo)) &&
+    (state.obra==='all' || a.obra===state.obra));
+}
+
+/* ---------- Filtros ---------- */
+function montarFiltros(){
+  const fMes = document.getElementById('fMes');
+  const meses = [...new Set(REG.map(r=>r.mes))].sort((a,b)=>a-b);
+  fMes.innerHTML = `<option value="all">Todo o período (${meses.map(m=>MES_C[m]).join('–')})</option>` +
+    meses.map(m=>`<option value="${m}">${MESES[m]} / ${ANO}</option>`).join('');
+  fMes.onchange = e => { state.mes=e.target.value; montarObras(); render(); };
+  document.getElementById('fEmp').onchange = e => { state.emp=e.target.value; montarObras(); render(); };
+  document.getElementById('fTipo').onchange = e => { state.tipo=e.target.value; montarObras(); render(); };
+  document.getElementById('fPol').onchange = e => { state.pol=e.target.value; montarObras(); render(); };
+  document.getElementById('fObra').onchange = e => { state.obra=e.target.value; render(); };
+  montarObras();
+}
+function montarObras(){
+  const sel = document.getElementById('fObra');
+  const g = agrupar(filtrar({ignoraObra:true}));
+  const ids = Object.keys(g).sort((a,b)=>+a-+b);
+  sel.innerHTML = `<option value="all">Todas as obras (${ids.length})</option>` +
+    ids.map(o => { const s=statusAtual(g[o]); return `<option value="${o}">${nomeObra(o)} — ${RISCO[s.risco].n}</option>`; }).join('');
+  if(!ids.includes(state.obra)) state.obra='all';
+  sel.value = state.obra;
+}
+function limpar(){
+  state.mes='all'; state.emp='all'; state.tipo='all'; state.pol='all'; state.obra='all';
+  document.getElementById('fPol').value='all';
+  document.getElementById('fMes').value='all';
+  document.getElementById('fTipo').value='all';
+  document.getElementById('fEmp').value='all';
+  montarObras(); render();
+}
+function abrirObra(o){
+  if(state.mes!=='all' || state.emp!=='all' || state.tipo!=='all' || state.pol!=='all'){
+    if(state.pol!=='all' && !REG.some(x=>x.obra===o && x.pol===(state.pol==='sim'))){ state.pol='all'; document.getElementById('fPol').value='all'; }
+    // garante que a obra esteja visível
+    const r = REG.find(x=>x.obra===o);
+    if(state.emp!=='all' && r.emp!==state.emp){ state.emp='all'; document.getElementById('fEmp').value='all'; }
+    if(state.tipo!=='all' && !REG.some(x=>x.obra===o && x.tipo===state.tipo)){ state.tipo='all'; document.getElementById('fTipo').value='all'; }
+    if(state.mes!=='all' && !REG.some(x=>x.obra===o && x.mes===+state.mes)){ state.mes='all'; document.getElementById('fMes').value='all'; }
+    montarObras();
+  }
+  state.obra=o; document.getElementById('fObra').value=o; render();
+  document.querySelector('.side').scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ---------- Leitura executiva ---------- */
+function renderHeadline(){
+  const recs = filtrar();
+  const g = agrupar(recs);
+  const obras = Object.keys(g).sort((a,b)=>+a-+b);
+  const altas = obras.filter(o => statusAtual(g[o]).risco >= 3);
+  const perdas = recs.filter(r=>r.evento==='perda').sort((a,b)=>sortKey(b)-sortKey(a));
+  const tent = recs.filter(r=>r.evento==='tentativa').sort((a,b)=>sortKey(a)-sortKey(b));
+  const ms = REG.map(r=>r.mes);
+  const per = state.mes==='all' ? `${MES_C[Math.min(...ms)]}–${MES_C[Math.max(...ms)]}/${String(ANO).slice(2)}` : `${MESES[state.mes]}/${ANO}`;
+  const escopo = (state.obra!=='all' ? `Obra ${nomeObra(state.obra)}` : (state.emp==='all' ? 'TR&S + Always' : empName(state.emp)))
+    + (state.tipo==='RO' ? ' · somente ROs' : state.tipo==='Vistoria' ? ' · somente vistorias' : '')
+    + (state.pol==='sim' ? ' · com policial' : state.pol==='nao' ? ' · sem policial' : '');
+  const minusc = t => t.charAt(0).toLowerCase()+t.slice(1);
+
+  const melhora=[], piora=[];
+  obras.forEach(o=>{
+    const rs = g[o].slice().sort((a,b)=>sortKey(a)-sortKey(b));
+    const k0 = sortKey(rs[0]);
+    const ini = Math.max(...rs.filter(r=>sortKey(r)===k0).map(r=>r.risco)), sa = statusAtual(rs), atu = sa.risco;
+    // só compara quando a ordem é conhecida: meses diferentes ou ambos com data exata
+    if(!(rs[0].mes!==sa.mes || (rs[0].dia && sa.dia))) return;
+    if(atu<ini) melhora.push(`<b>${o}</b> (${RISCO[ini].n} → ${RISCO[atu].n})`);
+    if(atu>ini) piora.push(`<b>${o}</b> (${RISCO[ini].n} → ${RISCO[atu].n})`);
+  });
+
+  const item = (cor, big, sub, txt) =>
+    `<div class="hl-item" style="--c:${cor}"><div class="hl-big">${big}<small>${sub}</small></div><div class="hl-txt">${txt}</div></div>`;
+
+  document.getElementById('headline').innerHTML = `
+    <div class="hl-label">Leitura executiva do período <span>${per} · ${escopo}</span></div>
+    <div class="hl-grid">
+      ${item('#ef4444', perdas.length, perdas.length===1?'perda patrimonial':'perdas patrimoniais',
+        perdas.length ? perdas.map(p=>`<b>${p.obra}</b> – ${minusc(p.resumo)} (${dataFmt(p)})`).join('<br>') : 'Nenhuma perda registrada no período.')}
+      ${item('#f97316', `${altas.length}<span style="font-size:14px;color:#cfe3f7"> de ${obras.length}</span>`, 'obras em Alto/Crítico',
+        altas.length ? `Status atual: ${altas.join(', ')}.` : 'Nenhuma obra em Alto/Crítico.')}
+      ${item('#eab308', tent.length, tent.length===1?'tentativa contida':'tentativas contidas',
+        tent.length ? tent.map(t=>`<b>${t.obra}</b> – ${minusc(t.resumo)} (${dataFmt(t)})`).join('<br>') : 'Nenhuma tentativa de furto registrada.')}
+      ${item('#22c55e', melhora.length, melhora.length===1?'obra melhorou':'obras melhoraram',
+        (melhora.length ? melhora.join(', ') + '.' : 'Nenhuma melhora registrada no período.') +
+        (piora.length ? `<br><span style="color:#fca5a5">${piora.length>1?'Pioraram':'Piorou'}:</span> ${piora.join(', ')}.` : ''))}
+      ${(()=>{ const v=vistoriasPol(recs), com=v.filter(r=>r.pol), sem=v.filter(r=>!r.pol);
+          const ic=com.filter(r=>r.inc).length, is=sem.filter(r=>r.inc).length;
+          return item('#12A5DF', v.length?`${pct(com.length,v.length)}%`:'—', 'das vistorias com policial',
+            !v.length ? 'Sem vistorias com dados de perfil no filtro.' :
+            (com.length ? `Com policial: <b>${ic} de ${com.length}</b> com inconsistência (${pct(ic,com.length)}%).` : 'Nenhuma vistoria com policial.') + '<br>' +
+            (sem.length ? `Sem policial: <b>${is} de ${sem.length}</b> com inconsistência (${pct(is,sem.length)}%).` : 'Nenhuma vistoria sem policial.')); })()}
+    </div>`;
+}
+
+/* ---------- KPIs ---------- */
+function renderKPIs(){
+  const recs = filtrar();
+  const g = agrupar(recs);
+  const obras = Object.keys(g);
+  const altas = obras.filter(o => statusAtual(g[o]).risco >= 3).length;
+  const vist = recs.filter(r=>r.tipo==='Vistoria').length;
+  const ros = recs.filter(r=>r.tipo==='RO').length;
+  const perdas = recs.filter(r=>r.evento==='perda').length;
+  const tent = recs.filter(r=>r.evento==='tentativa').length;
+  const ac = acoesFiltradas();
+  const nOb = new Set(ac.map(a=>a.obra)).size;
+  const pctA = pct(altas, obras.length);
+  const vp = vistoriasPol(recs), vpCom = vp.filter(r=>r.pol).length, vpVest = vp.filter(r=>r.vest).length;
+  document.getElementById('kpis').innerHTML = `
+    <div class="kpi"><div class="lbl">Obras monitoradas</div><div class="val">${obras.length}</div><div class="sub">números de obra distintos</div></div>
+    <div class="kpi"><div class="lbl">Registros</div><div class="val">${recs.length}</div><div class="sub">${vist} vistoria${vist!==1?'s':''} · ${ros} RO${ros!==1?'s':''}</div></div>
+    <div class="kpi ${altas?'warn':''}"><div class="lbl">Obras em Alto/Crítico</div><div class="val">${altas}</div><div class="sub">${pctA}% das obras · status atual</div></div>
+    <div class="kpi ${perdas?'alert':''}"><div class="lbl">Perdas patrimoniais</div><div class="val">${perdas}</div><div class="sub">+ ${tent} tentativa${tent!==1?'s':''} contida${tent!==1?'s':''}</div></div>
+    <div class="kpi pol"><div class="lbl">Vistorias com policial</div><div class="val">${vp.length?pct(vpCom,vp.length)+'%':'—'}</div><div class="sub">${vp.length?`${vpCom} de ${vp.length} · vestimenta ok ${pct(vpVest,vp.length)}%`:'sem vistorias no filtro'}</div></div>
+    <div class="kpi"><div class="lbl">Ações recomendadas</div><div class="val">${ac.length}</div><div class="sub">em ${nOb} obra${nOb!==1?'s':''}</div></div>`;
+}
+
+/* ---------- Comparativo ---------- */
+function renderComparativo(){
+  const recs = filtrar();
+  const emps = Object.keys(EMP).filter(e => recs.some(r=>r.emp===e));
+  if(!emps.length){ document.getElementById('comparativo').innerHTML='<div class="empty">Sem registros no filtro.</div>'; return; }
+  const linhas = emps.map(e=>{
+    const rs = recs.filter(r=>r.emp===e);
+    const g = agrupar(rs);
+    const ob = Object.keys(g);
+    const altas = ob.filter(o=>statusAtual(g[o]).risco>=3).length;
+    const desvio = rs.filter(r=>r.risco>=2).length;
+    const ac = acoesFiltradas().filter(a=>a.emp===e);
+    const vp = vistoriasPol(rs);
+    return `<tr>
+      <td style="white-space:nowrap"><span class="emp-dot" style="background:${EMP[e].c}"></span><b>${EMP[e].n}</b></td>
+      <td class="num">${ob.length}</td>
+      <td class="num">${rs.length}</td>
+      <td class="num">${rs.length?Math.round(desvio/rs.length*100):0}%</td>
+      <td class="num" style="color:#7dd3fc">${pct(vp.filter(r=>r.pol).length, vp.length)}%</td>
+      <td class="num">${pct(vp.filter(r=>r.inc).length, vp.length)}%</td>
+      <td class="num">${altas} <span style="color:var(--dim)">(${ob.length?Math.round(altas/ob.length*100):0}%)</span></td>
+      <td class="num">${rs.filter(r=>r.tipo==='RO').length}</td>
+      <td class="num" style="color:${rs.some(r=>r.evento==='perda')?'#f87171':'inherit'}">${rs.filter(r=>r.evento==='perda').length}</td>
+      <td class="num">${rs.filter(r=>r.evento==='tentativa').length}</td>
+      <td class="num">${ac.length}</td>
+    </tr>`;
+  }).join('');
+  document.getElementById('comparativo').innerHTML = `<table>
+    <thead><tr><th>Empresa</th><th class="num">Obras</th><th class="num">Registros</th><th class="num">Registros c/ desvio</th><th class="num">Vistorias c/ policial</th><th class="num">Inconsist. dos agentes</th>
+    <th class="num">Obras Alto/Crítico</th><th class="num">ROs</th><th class="num">Perdas</th><th class="num">Tentativas</th><th class="num">Ações recomendadas</th></tr></thead>
+    <tbody>${linhas}</tbody></table>`;
+}
+
+/* ---------- Ficha da obra ---------- */
+function renderFicha(){
+  const el = document.getElementById('ficha');
+  if(state.obra==='all'){ el.style.display='none'; return; }
+  const recs = filtrar().sort((a,b)=>sortKey(a)-sortKey(b));
+  if(!recs.length){ el.style.display='none'; return; }
+  const s = statusAtual(recs);
+  const e = recs[0].emp;
+  const ac = acoesFiltradas();
+  el.style.display='block';
+  el.innerHTML = `
+    <div class="ficha-top">
+      <div>
+        <h2>Obra ${nomeObra(state.obra)}</h2>
+        <div class="meta"><span class="emp-dot" style="background:${EMP[e].c}"></span>${EMP[e].n} · ${recs.length} registro${recs.length>1?'s':''} · último em ${dataFmt(s)}</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:10.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px">Status atual</div>
+        ${chip(s.risco)}<br><button class="link" onclick="limpar()" style="margin-top:6px">← voltar à visão geral</button>
+      </div>
+    </div>
+    <div class="tl">${recs.map(r=>`
+      <div class="tl-item" style="--c:${RISCO[r.risco].c}">
+        <div class="tl-head"><span class="d">${dataFmt(r)}</span><span class="doc">${r.doc} · ${r.frente}</span>${chip(r.risco)}
+          ${r.pol===true?`<span class="chip pm">${r.perfil===PMADM?'PM + ADM':'Policial (PM)'}</span>`:''}${r.pol===false?'<span class="chip priv">Sem policial · seg. privada</span>':''}
+          ${r.vest===false?'<span class="chip r4">Vestimenta/EPI inadequado</span>':''}${r.inc===true?'<span class="chip r3">Inconsistência dos agentes</span>':''}
+          ${r.evento==='perda'?'<span class="chip r4">Perda patrimonial</span>':''}${r.evento==='tentativa'?'<span class="chip r3">Tentativa contida</span>':''}</div>
+        <div class="blk"><span class="k">Diagnóstico</span>${r.diag}</div>
+        ${r.ro?`<div class="blk ro"><span class="k">Ocorrência</span>${r.ro}</div>`:''}
+        <div class="blk rec"><span class="k">Recomendação</span>${r.rec}</div>
+      </div>`).join('')}
+    </div>
+    ${ac.length?`<div style="margin-top:4px;color:var(--muted);font-size:12px;line-height:1.6"><b style="color:var(--txt)">Ações recomendadas:</b><br>${ac.map(a=>`• ${a.acao} <span style="color:var(--dim)">(${a.origem})</span>`).join('<br>')}</div>`:''}`;
+}
+
+/* ---------- Gráficos ---------- */
+Chart.defaults.color = '#a9b8d0';
+Chart.defaults.borderColor = '#15356b';
+Chart.defaults.font.family = "'Segoe UI', Inter, system-ui, sans-serif";
+Chart.defaults.font.size = 11;
+let chEvol, chEmp;
+
+function renderEvolucao(){
+  const recs = filtrar({ignoraMes:true});
+  const meses = [...new Set(REG.map(r=>r.mes))].sort((a,b)=>a-b);
+  const note = document.querySelector('#tEvol .note');
+  if(chEvol) chEvol.destroy();
+  const ctx = document.getElementById('cEvol');
+
+  if(state.obra!=='all'){
+    note.textContent = 'status da obra no fim de cada mês';
+    const vals = meses.map(m => { const s=statusAtual(recs.filter(r=>r.mes===m)); return s ? s.risco : null; });
+    const ok = vals.filter(v=>v!==null);
+    take('tkEvol', ok.length>1 ? (ok[ok.length-1]<ok[0] ? `Risco <em>caiu</em> de ${RISCO[ok[0]].n} para ${RISCO[ok[ok.length-1]].n}` : ok[ok.length-1]>ok[0] ? `Risco <em>subiu</em> de ${RISCO[ok[0]].n} para ${RISCO[ok[ok.length-1]].n}` : `Risco estável em ${RISCO[ok[0]].n}`) : 'Apenas um mês com registro');
+    chEvol = new Chart(ctx, {
+      type:'line',
+      data:{labels:meses.map(m=>MES_C[m]), datasets:[{
+        data:vals, spanGaps:true, borderColor:'#12A5DF', borderWidth:2, tension:.25,
+        segment:{borderDash: c => (vals[c.p0DataIndex+1]===null || vals[c.p0DataIndex]===null) ? [4,4] : undefined},
+        pointRadius:7, pointBackgroundColor: vals.map(v=>v?RISCO[v].c:'transparent'), pointBorderColor:'#041631'}]},
+      options:{responsive:true, maintainAspectRatio:false,
+        plugins:{legend:{display:false}, tooltip:{callbacks:{label:c=>c.raw?' '+RISCO[c.raw].n:' Sem registro'}}},
+        scales:{y:{min:.5,max:4.5,ticks:{stepSize:1,callback:v=>RISCO[v]?RISCO[v].n:''}}, x:{grid:{display:false}}}}
+    });
+  } else {
+    note.textContent = 'obras por status no mês · ignora filtro de período';
+    const ds = [4,3,2,1].map(n => ({
+      label:RISCO[n].n, backgroundColor:RISCO[n].c, borderRadius:3, maxBarThickness:46,
+      data: meses.map(m => { const g=agrupar(recs.filter(r=>r.mes===m)); return Object.keys(g).filter(o=>statusAtual(g[o]).risco===n).length; })
+    }));
+    const alt = meses.map((m,i)=>ds[0].data[i]+ds[1].data[i]);
+    const tm = meses.map((m,i)=>ds.reduce((a,d)=>a+d.data[i],0));
+    const L1 = meses.length-1;
+    take('tkEvol', tm[L1] ? `${MESES[meses[L1]]}: <em>${alt[L1]} de ${tm[L1]}</em> obras em Alto/Crítico` + (L1>0 && tm[L1-1] ? ` (${MESES[meses[L1-1]].toLowerCase()}: ${alt[L1-1]} de ${tm[L1-1]})` : '') : 'Sem registros no último mês');
+    chEvol = new Chart(ctx, {
+      type:'bar', data:{labels:meses.map(m=>MESES[m]), datasets:ds},
+      options:{responsive:true, maintainAspectRatio:false,
+        plugins:{legend:{position:'bottom',labels:{boxWidth:10,boxHeight:10}}},
+        scales:{x:{stacked:true,grid:{display:false}}, y:{stacked:true,ticks:{stepSize:2},title:{display:true,text:'obras'}}}}
+    });
+  }
+}
+
+function renderStatusEmpresa(){
+  const recs = filtrar();
+  const emps = Object.keys(EMP).filter(e => recs.some(r=>r.emp===e));
+  if(chEmp) chEmp.destroy();
+  const ds = [4,3,2,1].map(n => ({
+    label:RISCO[n].n, backgroundColor:RISCO[n].c, borderRadius:3, maxBarThickness:34,
+    data: emps.map(e => { const g=agrupar(recs.filter(r=>r.emp===e)); return Object.keys(g).filter(o=>statusAtual(g[o]).risco===n).length; })
+  }));
+  take('tkEmp', emps.map(e=>{ const tot=ds.reduce((a,d)=>a+d.data[emps.indexOf(e)],0); const al=ds[0].data[emps.indexOf(e)]+ds[1].data[emps.indexOf(e)]; return `${empName(e)}: <em>${tot?Math.round(al/tot*100):0}%</em> em Alto/Crítico`; }).join(' · ') || 'Sem obras no filtro');
+  chEmp = new Chart(document.getElementById('cEmp'), {
+    type:'bar', data:{labels:emps.map(empName), datasets:ds},
+    options:{indexAxis:'y', responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{position:'bottom',labels:{boxWidth:10,boxHeight:10}}},
+      scales:{x:{stacked:true,ticks:{stepSize:1},title:{display:true,text:'obras'}}, y:{stacked:true,grid:{display:false}}}}
+  });
+}
+
+/* ---------- Eventos ---------- */
+const DESF = {
+  perda:{n:'Perda patrimonial', c:'#ef4444', chip:'r4', curto:'Perda'},
+  tentativa:{n:'Tentativa contida', c:'#f97316', chip:'r3', curto:'Contida'},
+  preventivo:{n:'RO preventivo', c:'#12A5DF', chip:'ghost', curto:'Preventivo'}
+};
+function renderEventos(){
+  const ev = filtrar().filter(r=>r.evento).sort((a,b)=>sortKey(b)-sortKey(a) || ['perda','tentativa','preventivo'].indexOf(a.evento)-['perda','tentativa','preventivo'].indexOf(b.evento));
+  document.getElementById('eventos').innerHTML = ev.length ? ev.map(r=>`
+    <div class="ev" onclick="abrirObra('${r.obra}')">
+      <div class="ev-date">${dataFmt(r)}</div>
+      <div>
+        <div class="ev-t">${r.obra} · ${OBRAS[r.obra]} <span class="chip ${DESF[r.evento].chip}">${DESF[r.evento].curto}</span></div>
+        <div class="ev-d">${r.resumo ? r.resumo+'.' : r.ro} <span style="color:var(--dim)">${empName(r.emp)} · ${r.doc}</span></div>
+      </div>
+    </div>`).join('') : '<div class="empty">Nenhuma ocorrência no filtro.</div>';
+}
+
+/* ---------- Gráficos executivos ---------- */
+const charts = {};
+function mk(id, cfg){ if(charts[id]) charts[id].destroy(); charts[id] = new Chart(document.getElementById(id), cfg); }
+const legBottom = {position:'bottom', labels:{boxWidth:10, boxHeight:10, padding:10}};
+const take = (id, html) => document.getElementById(id).innerHTML = html;
+
+const centroDonut = {
+  id:'centro',
+  afterDraw(c){
+    const t = c.config.options.plugins.centro; if(!t) return;
+    const {ctx, chartArea:a} = c; const x=(a.left+a.right)/2, y=(a.top+a.bottom)/2;
+    ctx.save(); ctx.textAlign='center'; ctx.fillStyle='#fff';
+    ctx.font="700 26px 'Segoe UI', sans-serif"; ctx.fillText(t.n, x, y+4);
+    ctx.font="11px 'Segoe UI', sans-serif"; ctx.fillStyle='#a9b8d0'; ctx.fillText(t.lbl, x, y+20);
+    ctx.restore();
+  }
 };
 
-var map;
-var markers = {};
-var riskChart;
-var roChart;
-var evolutionChart;
-
-function popularSelectObras() {
-    let mesSel = document.getElementById('mes').value;
-    let empresaSel = document.getElementById('empresa').value;
-    let selectObra = document.getElementById('obra');
-    
-    selectObra.innerHTML = '';
-
-    let optDefault = document.createElement('option');
-    optDefault.value = 'all';
-    optDefault.textContent = 'Todas as Obras';
-    selectObra.appendChild(optDefault);
-
-    Object.keys(obras).forEach(id => {
-        let o = obras[id];
-        let matchMes = (mesSel === 'all' || o.mes === mesSel);
-        let matchEmpresa = (empresaSel === 'all' || o.empresa === empresaSel);
-
-        if (matchMes && matchEmpresa) {
-            let opt = document.createElement('option');
-            opt.value = id;
-            opt.textContent = (o.temRO ? '🔴 ' : '') + o.nome;
-            selectObra.appendChild(opt);
-        }
-    });
-
-    selectObra.value = 'all';
+function renderDonut(){
+  const g = agrupar(filtrar()); const ob = Object.keys(g);
+  const n = [4,3,2,1].map(k => ob.filter(o=>statusAtual(g[o]).risco===k).length);
+  const altas = n[0]+n[1];
+  take('tkDonut', ob.length ? `<em>${Math.round(altas/ob.length*100)}%</em> das obras em Alto ou Crítico` : 'Sem obras no filtro');
+  mk('cDonut', {type:'doughnut', plugins:[centroDonut],
+    data:{labels:[4,3,2,1].map(k=>RISCO[k].n), datasets:[{data:n, backgroundColor:[4,3,2,1].map(k=>RISCO[k].c), borderColor:'#071f4a', borderWidth:3}]},
+    options:{responsive:true, maintainAspectRatio:false, cutout:'66%',
+      plugins:{legend:legBottom, centro:{n:ob.length, lbl:ob.length===1?'obra':'obras'}}}});
 }
 
-function aoMudarMes() {
-    popularSelectObras();
-    aplicarFiltros();
+function renderDesfecho(){
+  const recs = filtrar().filter(r=>r.evento);
+  const emps = Object.keys(EMP).filter(e => filtrar().some(r=>r.emp===e));
+  const tipos = ['perda','tentativa','preventivo'];
+  const perdas = recs.filter(r=>r.evento==='perda');
+  const pe = emps.map(e=>[e, perdas.filter(r=>r.emp===e).length]).filter(x=>x[1]);
+  take('tkDesf', perdas.length
+    ? (pe.length===1 ? `Todas as <em>${perdas.length} perdas</em> ocorreram na ${empName(pe[0][0])}` : `<em>${perdas.length} perdas</em>: ` + pe.map(([e,v])=>`${empName(e)} ${v}`).join(' · '))
+    : (recs.length ? 'Nenhuma perda; ocorrências contidas ou preventivas' : 'Sem ocorrências no filtro'));
+  mk('cDesf', {type:'bar',
+    data:{labels:emps.map(empName), datasets:tipos.map(t=>({label:DESF[t].n, backgroundColor:DESF[t].c, borderRadius:3, maxBarThickness:48,
+      data:emps.map(e=>recs.filter(r=>r.emp===e && r.evento===t).length)}))},
+    options:{responsive:true, maintainAspectRatio:false, plugins:{legend:legBottom},
+      scales:{x:{stacked:true, grid:{display:false}}, y:{stacked:true, ticks:{stepSize:1}}}}});
 }
 
-function aoMudarEmpresa() {
-    popularSelectObras();
-    aplicarFiltros();
+function renderMensal(){
+  const recs = filtrar({ignoraMes:true});
+  const meses = [...new Set(REG.map(r=>r.mes))].sort((a,b)=>a-b);
+  const v = meses.map(m=>recs.filter(r=>r.mes===m && r.tipo==='Vistoria').length);
+  const ro = meses.map(m=>recs.filter(r=>r.mes===m && r.tipo==='RO').length);
+  const tot = meses.map((m,i)=>v[i]+ro[i]);
+  const iMax = tot.indexOf(Math.max(...tot));
+  take('tkMensal', recs.length ? `Pico em <em>${MESES[meses[iMax]]}</em>, com ${tot[iMax]} registro${tot[iMax]!==1?'s':''}` : 'Sem registros no filtro');
+  mk('cMensal', {type:'bar',
+    data:{labels:meses.map(m=>MES_C[m]), datasets:[
+      {label:'Vistorias', data:v, backgroundColor:'#12A5DF', borderRadius:3, maxBarThickness:28},
+      {label:'ROs', data:ro, backgroundColor:'#E6EBF2', borderRadius:3, maxBarThickness:28}]},
+    options:{responsive:true, maintainAspectRatio:false, plugins:{legend:legBottom},
+      scales:{x:{grid:{display:false}}, y:{ticks:{stepSize:2}}}}});
 }
 
-function aplicarFiltros() {
-    let mes = document.getElementById('mes').value;
-    let empresa = document.getElementById('empresa').value;
-    let obra = document.getElementById('obra').value;
-
-    let container = document.getElementById('kpisContainer');
-    let cardTRS = document.getElementById('cardTRS');
-    let cardAlways = document.getElementById('cardAlways');
-
-    if (empresa === 'TRS') {
-        cardTRS.style.display = 'block';
-        cardAlways.style.display = 'none';
-        container.classList.add('single-column');
-    } else if (empresa === 'Always') {
-        cardTRS.style.display = 'none';
-        cardAlways.style.display = 'block';
-        container.classList.add('single-column');
-    } else {
-        cardTRS.style.display = 'block';
-        cardAlways.style.display = 'block';
-        container.classList.remove('single-column');
-    }
-
-    let infoQuali = dadosQualitativos[empresa] || dadosQualitativos['all'];
-    
-    let containerInconsistencias = document.getElementById('listaInconsistencias');
-    containerInconsistencias.innerHTML = '';
-    infoQuali.inconsistencias.forEach(item => {
-        let div = document.createElement('div');
-        div.className = 'item';
-        div.innerHTML = '<b>' + item + '</b>';
-        containerInconsistencias.appendChild(div);
-    });
-
-    let containerMitigacoes = document.getElementById('listaMitigacoes');
-    containerMitigacoes.innerHTML = '';
-    infoQuali.mitigacoes.forEach(item => {
-        let div = document.createElement('div');
-        div.className = 'item';
-        div.innerHTML = '<b>' + item + '</b>';
-        containerMitigacoes.appendChild(div);
-    });
-
-    let tintedResumo = document.getElementById('textoResumo');
-    let tituloResumo = document.getElementById('tituloResumo');
-
-    if (obra !== 'all' && obras[obra]) {
-        let oSel = obras[obra];
-        tituloResumo.innerHTML = '🔍 Levantamento Técnico de Campo • Obra ' + oSel.nome.split('•')[0].trim();
-        tintedResumo.innerHTML = `
-            <div class="ficha-obra">
-                <div class="ficha-header">${oSel.nome}</div>
-                <div class="ficha-grid">
-                    <div class="ficha-item"><b>Empresa Responsável:</b> ${oSel.empresa}</div>
-                    <div class="ficha-item"><b>Período Mapeado:</b> ${oSel.mes} / 2026</div>
-                    <div class="ficha-item"><b>Status de Risco:</b> <span style="color:${oSel.cor}; font-weight:bold;">${oSel.risco}</span></div>
-                    <div class="ficha-item"><b>Status de Ocorrência:</b> <b>${oSel.ro}</b></div>
-                </div>
-                <b>📋 Relatório de Vistoria / Diagnóstico Técnico:</b>
-                <div class="ficha-detalhe">${oSel.diagnosticoVistoria}</div>
-                <b style="margin-top:10px;">🚨 Relatório de Ocorrência (RO) / Detalhes do Incidente:</b>
-                <div class="ficha-ro">${oSel.detalheRO}</div>
-                <b style="margin-top:10px;">🛡️ Ação Mitigadora Recomendada:</b>
-                <div class="ficha-detalhe" style="border-left-color:#22c55e;">${oSel.recomendacao}</div>
-            </div>
-        `;
-        if (map) map.setView(oSel.coord, 15);
-
-        if (evolutionChart && oSel.historicoRisco) {
-            let hist = oSel.historicoRisco;
-            let coresPontos = hist.valores.map(v => {
-                if (v === 4) return '#ef4444';
-                if (v === 3) return '#f97316';
-                if (v === 2) return '#eab308';
-                return '#22c55e';
-            });
-            evolutionChart.data.labels = hist.meses;
-            evolutionChart.data.datasets[0].data = hist.valores;
-            evolutionChart.data.datasets[0].pointBackgroundColor = coresPontos;
-            evolutionChart.data.datasets[0].borderColor = coresPontos[coresPontos.length - 1];
-            evolutionChart.update();
-        }
-    } else {
-        tituloResumo.innerHTML = '📋 Resumo Geral';
-        let textoPeriodo = (mes === 'all') ? 'Setembro + Outubro + Novembro + Dezembro' : mes;
-        let textoEmpresa = (empresa === 'all') ? 'Todas as Empresas' : empresa;
-        tintedResumo.innerHTML = 'Exibindo mapeamento consolidado do período: <b>' + textoPeriodo + '</b> | Empresa(s): <b>' + textoEmpresa + '</b>.';
-        if (map) map.setView([-23.60, -46.75], 10);
-
-        if (evolutionChart) {
-            evolutionChart.data.labels = ['Setembro', 'Outubro', 'Novembro', 'Dezembro'];
-            evolutionChart.data.datasets[0].data = [3, 3, 1, 4];
-            evolutionChart.data.datasets[0].pointBackgroundColor = ['#f97316', '#f97316', '#22c55e', '#ef4444'];
-            evolutionChart.data.datasets[0].borderColor = '#ef4444';
-            evolutionChart.update();
-        }
-    }
-
-    let trsTotal = 0, trsROs = 0, trsCriticas = 0, trsControladas = 0;
-    let alwaysTotal = 0, alwaysROs = 0, alwaysCriticas = 0, alwaysControladas = 0;
-    let nCritico = 0, nAlto = 0, nMedio = 0, nControlado = 0;
-
-    Object.keys(obras).forEach(id => {
-        let o = obras[id];
-        let exibir = true;
-
-        if (mes !== 'all' && o.mes !== mes) exibir = false;
-        if (empresa !== 'all' && o.empresa !== empresa) exibir = false;
-        if (obra !== 'all' && id !== obra) exibir = false;
-
-        if (markers[id]) {
-            if (exibir) {
-                if (map && !map.hasLayer(markers[id])) markers[id].addTo(map);
-            } else {
-                if (map && map.hasLayer(markers[id])) map.removeLayer(markers[id]);
-            }
-        }
-
-        if (exibir) {
-            if (o.empresa === 'TRS') {
-                trsTotal++;
-                if (o.temRO) trsROs++;
-                if (o.risco === 'Crítico' || o.risco === 'Alto') trsCriticas++;
-                if (o.risco === 'Controlado') trsControladas++;
-            } else if (o.empresa === 'Always') {
-                alwaysTotal++;
-                if (o.temRO) alwaysROs++;
-                if (o.risco === 'Crítico' || o.risco === 'Alto') alwaysCriticas++;
-                if (o.risco === 'Controlado') alwaysControladas++;
-            }
-
-            if (o.risco === 'Crítico') nCritico++;
-            else if (o.risco === 'Alto') nAlto++;
-            else if (o.risco === 'Médio') nMedio++;
-            else if (o.risco === 'Controlado') nControlado++;
-        }
-    });
-
-    document.getElementById('kpiTotalTRS').innerText = trsTotal;
-    document.getElementById('kpiROsTRS').innerText = trsROs;
-    document.getElementById('kpiCriticasTRS').innerText = trsCriticas;
-    document.getElementById('kpiControladasTRS').innerText = trsControladas;
-
-    document.getElementById('kpiTotalAlways').innerText = alwaysTotal;
-    document.getElementById('kpiROsAlways').innerText = alwaysROs;
-    document.getElementById('kpiCriticasAlways').innerText = alwaysCriticas;
-    document.getElementById('kpiControladasAlways').innerText = alwaysControladas;
-
-    document.getElementById('roTRS').innerText = trsROs + ' ROs';
-    document.getElementById('roAlways').innerText = alwaysROs + (alwaysROs === 1 ? ' RO' : ' ROs');
-
-    document.getElementById('cntCritico').innerText = nCritico + ' Obras';
-    document.getElementById('cntAlto').innerText = nAlto + ' Obras';
-    document.getElementById('cntMedio').innerText = nMedio + ' Obras';
-    document.getElementById('cntControlado').innerText = nControlado + ' Obras';
-
-    if (riskChart) {
-        riskChart.data.datasets[0].data = [nCritico, nAlto, nMedio, nControlado];
-        riskChart.update();
-    }
-
-    if (roChart) {
-        roChart.data.datasets[0].data = [trsROs, alwaysROs];
-        roChart.update();
-    }
-
-    if (map) setTimeout(() => { map.invalidateSize(); }, 100);
+const POLC = {com:'#12A5DF', sem:'#c4b5fd', inc:'#f97316', ok:'#22c55e'};
+function renderPolInc(){
+  const v = vistoriasPol(filtrar());
+  const grp = [['Com policial', v.filter(r=>r.pol)], ['Sem policial', v.filter(r=>!r.pol)]].filter(g=>g[1].length);
+  const sem = v.filter(r=>!r.pol), com = v.filter(r=>r.pol);
+  take('tkPolInc', !v.length ? 'Sem vistorias com dados de perfil no filtro'
+    : (com.length && sem.length) ? `Sem policial: <em>${pct(sem.filter(r=>r.inc).length,sem.length)}%</em> com inconsistência · com PM: <em>${pct(com.filter(r=>r.inc).length,com.length)}%</em>`
+    : `${pct(v.filter(r=>r.inc).length,v.length)}% das vistorias com inconsistência`);
+  mk('cPolInc', {type:'bar',
+    data:{labels:grp.map(g=>`${g[0]} (${g[1].length})`), datasets:[
+      {label:'Com inconsistência', backgroundColor:POLC.inc, borderRadius:3, maxBarThickness:52, data:grp.map(g=>g[1].filter(r=>r.inc).length)},
+      {label:'Sem inconsistência', backgroundColor:POLC.ok, borderRadius:3, maxBarThickness:52, data:grp.map(g=>g[1].filter(r=>!r.inc).length)}]},
+    options:{responsive:true, maintainAspectRatio:false, plugins:{legend:legBottom},
+      scales:{x:{stacked:true, grid:{display:false}}, y:{stacked:true, ticks:{stepSize:2}, title:{display:true,text:'vistorias'}}}}});
+}
+function renderPolEmp(){
+  const v = vistoriasPol(filtrar());
+  const emps = Object.keys(EMP).filter(e => v.some(r=>r.emp===e));
+  const perfis = [[PM,'Policial Militar (PM)','#12A5DF'],[PMADM,'PM + apoio ADM','#0B3C86'],[PRIV,'Segurança privada','#c4b5fd']];
+  take('tkPolEmp', emps.length ? emps.map(e=>{ const x=v.filter(r=>r.emp===e); return `${empName(e)}: <em>${pct(x.filter(r=>r.pol).length,x.length)}%</em> com policial`; }).join(' · ') : 'Sem vistorias no filtro');
+  mk('cPolEmp', {type:'bar',
+    data:{labels:emps.map(empName), datasets:perfis.map(([k,n,c])=>({label:n, backgroundColor:c, borderColor:c==='#0B3C86'?'#12A5DF':c, borderWidth:c==='#0B3C86'?1:0, borderRadius:3, maxBarThickness:34,
+      data:emps.map(e=>v.filter(r=>r.emp===e && r.perfil===k).length)}))},
+    options:{indexAxis:'y', responsive:true, maintainAspectRatio:false, plugins:{legend:legBottom},
+      scales:{x:{stacked:true, ticks:{stepSize:2}, title:{display:true,text:'vistorias'}}, y:{stacked:true, grid:{display:false}}}}});
+}
+function renderVest(){
+  const v = vistoriasPol(filtrar());
+  const ok = v.filter(r=>r.vest).length, nok = v.length-ok;
+  const ruins = v.filter(r=>!r.vest);
+  take('tkVest', v.length ? `<em>${pct(ok,v.length)}%</em> das vistorias com vestimenta adequada` + (ruins.length ? ` · exceção: ${ruins.map(r=>r.obra).join(', ')}` : '') : 'Sem vistorias no filtro');
+  mk('cVest', {type:'doughnut', plugins:[centroDonut],
+    data:{labels:['Adequada','Inadequada'], datasets:[{data:[ok,nok], backgroundColor:['#22c55e','#ef4444'], borderColor:'#071f4a', borderWidth:3}]},
+    options:{responsive:true, maintainAspectRatio:false, cutout:'66%',
+      plugins:{legend:legBottom, centro:{n:`${pct(ok,v.length)}%`, lbl:'adequada'}}}});
 }
 
-window.addEventListener('load', function() {
-    const ctxEvolution = document.getElementById('evolutionChart').getContext('2d');
-    evolutionChart = new Chart(ctxEvolution, {
-        type: 'line',
-        data: {
-            labels: ['Setembro', 'Outubro', 'Novembro', 'Dezembro'],
-            datasets: [{
-                label: 'Nível de Risco Residual',
-                data: [3, 3, 1, 4],
-                borderColor: '#ef4444',
-                backgroundColor: 'rgba(239, 68, 68, 0.15)',
-                borderWidth: 3,
-                fill: true,
-                tension: 0.3,
-                pointRadius: 6,
-                pointBackgroundColor: ['#f97316', '#f97316', '#22c55e', '#ef4444']
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-                legend: { display: false },
-                tooltip: {
-                    callbacks: {
-                        label: function(context) {
-                            const val = context.raw;
-                            if (val === 4) return ' Risco: Crítico 🔴';
-                            if (val === 3) return ' Risco: Alto 🟠';
-                            if (val === 2) return ' Risco: Médio 🟡';
-                            if (val === 1) return ' Risco: Controlado / Baixo 🟢';
-                            return '';
-                        }
-                    }
-                }
-            },
-            scales: {
-                x: { ticks: { color: '#fff' }, grid: { color: '#334155' } },
-                y: {
-                    min: 0,
-                    max: 4,
-                    ticks: {
-                        color: '#fff',
-                        stepSize: 1,
-                        callback: function(value) {
-                            if (value === 4) return 'Crítico';
-                            if (value === 3) return 'Alto';
-                            if (value === 2) return 'Médio';
-                            if (value === 1) return 'Controlado';
-                            return '';
-                        }
-                    },
-                    grid: { color: '#334155' }
-                }
-            }
-        }
-    });
+function renderCategorias(){
+  const recs = filtrar();
+  const emps = Object.keys(EMP).filter(e => recs.some(r=>r.emp===e));
+  const linhas = CATS.map(c=>({c, v:emps.map(e=>recs.filter(r=>r.emp===e && r.cat.includes(c)).length)}))
+    .map(l=>({...l, t:l.v.reduce((a,b)=>a+b,0)})).filter(l=>l.t>0).sort((a,b)=>b.t-a.t);
+  take('tkCat', linhas.length ? `Maior recorrência: <em>${linhas[0].c.toLowerCase()}</em> (${linhas[0].t} registro${linhas[0].t>1?'s':''})` : 'Nenhuma inconsistência no filtro');
+  mk('cCat', {type:'bar',
+    data:{labels:linhas.map(l=>l.c), datasets:emps.map((e,i)=>({label:empName(e), backgroundColor:EMP[e].c, borderRadius:3, maxBarThickness:18,
+      data:linhas.map(l=>l.v[i])}))},
+    options:{indexAxis:'y', responsive:true, maintainAspectRatio:false, plugins:{legend:legBottom},
+      scales:{x:{stacked:true, ticks:{stepSize:1}}, y:{stacked:true, grid:{display:false}}}}});
+}
 
-    const ctxRisk = document.getElementById('riskChart').getContext('2d');
-    riskChart = new Chart(ctxRisk, {
-        type: 'doughnut',
-        data: {
-            labels: ['Crítico', 'Alto', 'Médio', 'Controlado'],
-            datasets: [{
-                data: [3, 4, 6, 12],
-                backgroundColor: ['#ef4444', '#f97316', '#eab308', '#22c55e'],
-                borderWidth: 0
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-                legend: { position: 'right', labels: { color: '#fff', boxWidth: 10, font: { size: 10 } } }
-            }
-        }
-    });
+/* ---------- Ações ---------- */
+let acoesTodas = false;
+function renderAcoes(){
+  const g = agrupar(REG);
+  const ac = acoesFiltradas().slice().sort((a,b)=> statusAtual(g[b.obra]).risco-statusAtual(g[a.obra]).risco || +a.obra-+b.obra);
+  const LIM = 5, vis = acoesTodas ? ac : ac.slice(0, LIM);
+  document.getElementById('acoes').innerHTML = ac.length ? `<table class="compacta">
+    <tbody>${vis.map(a=>`<tr>
+      <td style="white-space:nowrap;width:1%"><span class="emp-dot" style="background:${EMP[a.emp].c}"></span><a class="link" onclick="abrirObra('${a.obra}')">${a.obra}</a></td>
+      <td style="width:1%">${chip(statusAtual(g[a.obra]).risco)}</td>
+      <td>${a.acao}${a.evid?` <span style="color:var(--dim)">— ${a.evid}</span>`:''}</td>
+      <td style="color:var(--dim);white-space:nowrap;width:1%">${a.origem}</td></tr>`).join('')}</tbody></table>
+    ${ac.length>LIM ? `<button class="link" style="margin-top:6px" onclick="acoesTodas=!acoesTodas;renderAcoes()">${acoesTodas?'▴ mostrar só as 5 prioritárias':`▾ ver todas as ${ac.length} ações`}</button>` : ''}`
+    : '<div class="empty">Nenhuma ação no filtro.</div>';
+}
 
-    const ctxRo = document.getElementById('roChart').getContext('2d');
-    roChart = new Chart(ctxRo, {
-        type: 'bar',
-        data: {
-            labels: ['TR&S', 'Always'],
-            datasets: [{
-                label: 'ROs Elaborados',
-                data: [6, 1],
-                backgroundColor: ['#3b82f6', '#f97316'],
-                borderRadius: 4
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { display: false } },
-            scales: {
-                x: { ticks: { color: '#fff' }, grid: { display: false } },
-                y: { ticks: { color: '#fff', stepSize: 1 }, grid: { color: '#334155' } }
-            }
-        }
-    });
+/* ---------- Mapa ---------- */
+let map, layer, layerRO, layerPol;
+const T = (u,a)=>L.tileLayer(u,{maxZoom:19, attribution:a||''});
+const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
+function avisoMapa(t){ const m=document.getElementById('mapMsg'); m.innerHTML=t; m.style.display='block'; }
+function iniciarMapa(){
+  if(typeof L==='undefined'){ avisoMapa('A biblioteca do mapa não carregou (sem internet ou bloqueio da rede). O restante do painel funciona normalmente.'); return false; }
+  map = L.map('map', {zoomControl:true}).setView([-23.62,-46.68], 10);
 
-    map = L.map('map', {
-        zoomControl: true,
-        attributionControl: false
-    }).setView([-23.60, -46.75], 10);
+  const bases = {
+    'Colorido': L.layerGroup([T(ESRI+'World_Street_Map/MapServer/tile/{z}/{y}/{x}','Tiles &copy; Esri')]),
+    'Satélite': L.layerGroup([T(ESRI+'World_Imagery/MapServer/tile/{z}/{y}/{x}','Tiles &copy; Esri'),
+                              T(ESRI+'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}')]),
+    'Escuro':   L.layerGroup([T(ESRI+'Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}','Tiles &copy; Esri'),
+                              T(ESRI+'Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}')]),
+    'OpenStreetMap': L.layerGroup([T('https://tile.openstreetmap.org/{z}/{x}/{y}.png','&copy; OpenStreetMap')])
+  };
+  bases['Colorido'].addTo(map);
+  // se o mapa colorido da Esri não carregar, tenta o OpenStreetMap; se nada carregar, avisa
+  const vigiar = (grp, proximo) => { let ok=false, erros=0;
+    grp.eachLayer(t=>{ t.on('tileload',()=>ok=true); t.on('tileerror',()=>{ if(!ok && ++erros===4 && map.hasLayer(grp)){
+      map.removeLayer(grp);
+      if(proximo){ proximo.addTo(map); } else avisoMapa('O mapa de fundo não carregou (rede sem acesso aos servidores de mapa). Os pontos continuam clicáveis.');
+    }}); }); };
+  vigiar(bases['Colorido'], bases['OpenStreetMap']); vigiar(bases['OpenStreetMap'], null);
+  layer = L.layerGroup().addTo(map);
+  layerRO = L.layerGroup().addTo(map);
+  layerPol = L.layerGroup().addTo(map);
+  const zoomPol = () => map.getContainer().classList.toggle('zoom-baixo', map.getZoom() < 12);
+  map.on('zoomend', zoomPol); zoomPol();
+  L.control.layers(bases, {'Obras (status atual)':layer, 'Marcadores de RO':layerRO, 'Perfil policial (PM / PRIV)':layerPol}, {position:'topright', collapsed:true}).addTo(map);
 
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
-        maxZoom: 19
-    }).addTo(map);
+  const leg = L.control({position:'bottomleft'});
+  leg.onAdd = () => {
+    const d = L.DomUtil.create('div','legend');
+    d.innerHTML = `<div class="lg-head" onclick="this.parentNode.classList.toggle('fechada')">Legenda <span>▾</span></div>
+      <div class="lg-body">
+        <div class="t">Status atual</div>
+        <div class="cols">${[4,3,2,1].map(n=>`<div class="row"><span class="sw" style="background:${RISCO[n].c}"></span>${RISCO[n].n}</div>`).join('')}</div>
+        <div class="row"><span class="sw" style="background:#ef4444;color:#fff;font-size:7px;font-weight:800;display:flex;align-items:center;justify-content:center;width:10px;height:10px">!</span>Obra com perda</div>
+        <div class="t">ROs (por desfecho)</div>
+        ${['perda','tentativa','preventivo'].map(t=>`<div class="row"><span class="ro-tag" style="--c:${DESF[t].c}">RO</span>${DESF[t].curto==='Contida'?'Tentativa contida':DESF[t].curto==='Perda'?'Perda':'Preventivo'}</div>`).join('')}
+        <div class="t">Equipe (com zoom)</div>
+        <div class="cols"><div class="row"><span class="pol-tag">PM</span>Policial</div><div class="row"><span class="pol-tag priv">PRIV</span>Privada</div></div>
+      </div>`;
+    L.DomEvent.disableClickPropagation(d);
+    return d;
+  };
+  leg.addTo(map);
+  return true;
+}
+function polObra(rs){ const v=rs.filter(r=>r.pol!=null); if(!v.length) return null; return v.some(r=>r.pol) ? (v.every(r=>r.pol)?'PM':'MISTO') : 'PRIV'; }
+function polTxt(rs){ const p=polObra(rs); return p===null?'':`<br>Agente policial: <b style="color:${p==='PRIV'?'#d8ccff':'#7dd3fc'}">${p==='PM'?'Sim (PM)':p==='PRIV'?'Não (segurança privada)':'Parcial'}</b>`; }
+function renderMapa(){
+  if(!map) return;
+  layer.clearLayers(); layerRO.clearLayers(); layerPol.clearLayers();
+  const g = agrupar(filtrar({ignoraObra:true}));
+  const pts = [];
+  Object.entries(g).forEach(([o,rs])=>{
+    const s = statusAtual(rs);
+    const temRO = rs.some(r=>r.tipo==='RO');
+    const perda = rs.some(r=>r.evento==='perda');
+    const sel = state.obra===o;
+    const cls = ['pin', perda?'perda':'', sel?'sel':''].join(' ');
+    const icon = L.divIcon({className:'', html:`<div class="${cls}" style="--c:${RISCO[s.risco].c}">${perda?'!':''}</div>`,
+      iconSize: perda?[20,20]:[16,16], iconAnchor: perda?[10,10]:[8,8]});
+    const m = L.marker(s.coord, {icon, zIndexOffset: s.risco*100 + (sel?1000:0)})
+      .bindTooltip(`<b>${nomeObra(o)}</b><br>${empName(rs[0].emp)} · ${RISCO[s.risco].n}<br>${rs.length} registro${rs.length>1?'s':''}${perda?' · <b style="color:#f87171">perda patrimonial</b>':''}${polTxt(rs)}`, {direction:'top', offset:[0,-8]})
+      .on('click', ()=>abrirObra(o));
+    layer.addLayer(m);
+    const p = polObra(rs);
+    if(p) L.marker(s.coord, {icon:L.divIcon({className:'', html:`<div class="pol-tag ${p==='PRIV'?'priv':''}">${p==='PRIV'?'PRIV':'PM'}</div>`, iconSize:null, iconAnchor:[30,-4]}), zIndexOffset:500, interactive:false}).addTo(layerPol);
+    if(state.obra==='all' || sel) rs.forEach(r=>pts.push(r.coord));
+  });
+  // um marcador por RO, ancorado acima e à direita do ponto
+  const empilha = {};
+  filtrar({ignoraObra:true}).filter(r=>r.tipo==='RO').sort((a,b)=>sortKey(a)-sortKey(b)).forEach(r=>{
+    const i = empilha[r.obra] = (empilha[r.obra]===undefined ? 0 : empilha[r.obra]+1);
+    const num = (r.doc.match(/\d{3}/)||[''])[0];
+    const d = DESF[r.evento] || DESF.preventivo;
+    const icon = L.divIcon({className:'', html:`<div class="ro-tag${state.obra===r.obra?' sel':''}" style="--c:${d.c}">RO${num?' '+num:''}</div>`, iconSize:null, iconAnchor:[-7,26+i*19]});
+    L.marker(r.coord, {icon, zIndexOffset: 2000 + (r.evento==='perda'?300:r.evento==='tentativa'?200:0)})
+      .bindTooltip(`<b>${r.doc}</b> · ${dataFmt(r)}<br>${nomeObra(r.obra)} · ${empName(r.emp)}<br><span style="color:${d.c}">${d.n}</span>${r.resumo?'<br>'+r.resumo:''}`, {direction:'top', offset:[18,-26-i*19]})
+      .on('click', ()=>abrirObra(r.obra))
+      .addTo(layerRO);
+  });
+  if(pts.length===1) map.setView(pts[0], 15);
+  else if(pts.length) map.fitBounds(pts, {padding:[40,40], maxZoom: state.obra==='all'?12:16});
+  setTimeout(()=>map.invalidateSize(), 80);
+}
 
-    Object.keys(obras).forEach(id => {
-        let o = obras[id];
-        let marker = L.circleMarker(o.coord, {
-            radius: 8,
-            fillColor: o.corPin,
-            color: '#fff',
-            weight: 1.5,
-            opacity: 1,
-            fillOpacity: 0.9
-        });
+/* ---------- Render geral ---------- */
+function render(){
+  renderHeadline(); renderKPIs(); renderFicha(); renderComparativo();
+  renderDonut(); renderDesfecho(); renderMensal(); renderCategorias();
+  renderPolInc(); renderPolEmp(); renderVest();
+  renderEvolucao(); renderStatusEmpresa(); renderEventos();
+  renderAcoes(); renderMapa();
+}
 
-        marker.bindPopup(`
-            <b>${o.nome}</b><br>
-            <b>Empresa:</b> ${o.empresa}<br>
-            <b>Mês:</b> ${o.mes}<br>
-            <b>Risco:</b> <span style="color:${o.cor};">${o.risco}</span><br>
-            <b>Status:</b> ${o.ro}
-        `);
-
-        marker.on('click', function() {
-            document.getElementById('obra').value = id;
-            aplicarFiltros();
-        });
-
-        markers[id] = marker;
-        marker.addTo(map);
-    });
-
-    popularSelectObras();
-    aplicarFiltros();
-});
+window.addEventListener('load', ()=>{ try{ iniciarMapa(); }catch(e){ console.error(e); } montarFiltros(); render(); });
+window.addEventListener('beforeprint', ()=>map && map.invalidateSize());
 </script>
-
 </body>
 </html>
