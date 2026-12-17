@@ -199,7 +199,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 <header>
   <div class="brand">
     <h1>Mapeamento de Risco em Obras</h1>
-    <small>GIF International · V10 · Painel executivo · Dados até 04/12/2026 · inclui Controle de Vistorias v14</small>
+    <small>GIF International · V10 · Painel executivo · Dados até 15/12/2026 · inclui Controle de Vistorias v14</small>
   </div>
   <div class="filters">
     <label>Período<select id="fMes"></select></label>
@@ -370,7 +370,8 @@ const OBRAS = {
   '664':'Ermelino Matarazzo',
   '669':'Capão Redondo',
   '671':'Parelheiros',
-  '676':'Jd. Bonfiglioli – Jd. Jaqueline'
+  '676':'Jd. Bonfiglioli – Jd. Jaqueline',
+  '682':'M\'Boi Mirim (noturno)'
 };
 
 /* =====================================================================
@@ -662,7 +663,14 @@ const REG = [
  cat:[], coord:[-23.5600,-46.6268],
  diag:'Agentes P.F.C. e V.L.S.R. acompanhando a equipe de retirada de cabos, sem inconsistências. P.F.C., em seu primeiro dia, confirmou ter sido orientado e repetiu corretamente os procedimentos, incluindo o acompanhamento do caminhão carregado. V.L.S.R. demonstrou domínio das rotinas de ADM (atualizações no grupo de WhatsApp e registros fotográficos). Obra no centro, em área com grande concentração de pessoas em situação de vulnerabilidade, mantida em ritmo tranquilo e seguro.',
  ro:null,
- rec:'Manter o acompanhamento do caminhão carregado, as atualizações no grupo e os registros fotográficos; acompanhar a integração do agente recém-alocado e manter atenção ao entorno.'}
+ rec:'Manter o acompanhamento do caminhão carregado, as atualizações no grupo e os registros fotográficos; acompanhar a integração do agente recém-alocado e manter atenção ao entorno.'},
+
+{id:'682_v29', obra:'682', frente:'Noturno – Al. Carlos Marchais, 84 / Av. Taquandava', emp:'TRS', mes:12, dia:15, tipo:'Vistoria', doc:'Vistoria 029/2026', risco:1, evento:null,
+ pol:true, perfil:POL, vest:true, inc:false,
+ cat:[], coord:[-23.7050,-46.7680],
+ diag:'Vistoria noturna (21h30–23h00). Agentes M.J.M. e C.D.J.S. em frente ao DG, com colaboradores da logística, aguardando a equipe de rede da VIVO; procedimentos preestabelecidos reforçados durante a espera. Às 22h56, sem a chegada da equipe de rede, o Sr. Erickson foi acionado e repassou a informação ao grupo de supervisores. Às 23h30, retorno de que a equipe de rede já operava na Av. Taquandava, acompanhada pelos agentes. Sem inconsistências ou outros riscos; ponto de atenção: atraso da equipe de rede em operação noturna.',
+ ro:null,
+ rec:'Manter o acompanhamento da equipe de rede durante toda a execução, alinhar previamente com a VIVO o horário e o local de início e comunicar de imediato à supervisão qualquer atraso ou mudança de local.'}
 ];
 
 /* =====================================================================
@@ -690,7 +698,8 @@ const ACOES = [
  {obra:'671', emp:'TRS',    mes:11, origem:'Vistoria 025/2026', acao:'Validação cadastral do agente L.S.A. e notificação formal à TR&S'},
  {obra:'637', emp:'TRS',    mes:11, origem:'Vistoria 026/2026', acao:'Registros fotográficos contínuos e identificação formal de terceiros'},
  {obra:'676', emp:'TRS',    mes:12, origem:'RO 008/2026 (02/12)', acao:'Alinhar com a VIVO a obrigatoriedade de acatar ordens de evacuação emitidas pela segurança e pela fiscalização'},
- {obra:'676', emp:'TRS',    mes:12, origem:'RO 008/2026 (02/12)', acao:'Proibir serviços sem cobertura visual da escolta e reforçar o efetivo em áreas críticas com frente separada do caminhão'}
+ {obra:'676', emp:'TRS',    mes:12, origem:'RO 008/2026 (02/12)', acao:'Proibir serviços sem cobertura visual da escolta e reforçar o efetivo em áreas críticas com frente separada do caminhão'},
+ {obra:'682', emp:'TRS',    mes:12, origem:'Vistoria 029/2026', acao:'Alinhar previamente com a VIVO o horário e o local de início da equipe de rede em frentes noturnas'}
 ];
 
 /* =====================================================================
