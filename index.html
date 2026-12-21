@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mapeamento de Risco em Obras · V10</title>
+<title>Mapeamento de Risco em Obras · V11</title>
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -199,7 +199,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 <header>
   <div class="brand">
     <h1>Mapeamento de Risco em Obras</h1>
-    <small>GIF International · V10 · Painel executivo · Dados até 15/12/2026 · inclui Controle de Vistorias v14</small>
+    <small>GIF International · V11 · Painel executivo · Dados até 18/12/2026 · inclui Controle de Vistorias v14</small>
   </div>
   <div class="filters">
     <label>Período<select id="fMes"></select></label>
@@ -304,7 +304,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
     <div class="card">
       <h3>Como ler este painel</h3>
       <div class="howto">
-        <div><b>Mapa</b>Círculos são obras (cor = status atual). Etiquetas "RO" são relatórios de ocorrência, coloridos pelo desfecho. No canto do mapa dá para trocar o fundo e ligar ou desligar cada camada.</div>
+        <div><b>Mapa</b>Círculos são obras (cor = status atual). Etiquetas "RO" são relatórios de ocorrência, coloridos pelo desfecho (perda, suspeita de conduta interna, tentativa contida ou preventivo). No canto do mapa dá para trocar o fundo e ligar ou desligar cada camada.</div>
         <div><b>Cores</b>Indicam o nível de risco: <span style="color:#f87171">Crítico</span>, <span style="color:#fb923c">Alto</span>, <span style="color:#facc15">Médio</span> e <span style="color:#4ade80">Controlado</span>.</div>
         <div><b>Status atual</b>É o risco apontado no registro mais recente de cada obra dentro do período escolhido.</div>
         <div><b>Obras x registros</b>Cada obra é contada uma vez. Vistorias e ROs da mesma obra somam em "Registros".</div>
@@ -340,9 +340,10 @@ const CATS = [
   'Aptidão física / fadiga',
   'EPI e vestimenta',
   'Documentação de segurança',
-  'Conduta da equipe da rede (VIVO)'
+  'Conduta da equipe da rede (VIVO)',
+  'Conduta da equipe de logística'
 ];
-const C_VIVO='Conduta da equipe da rede (VIVO)';
+const C_VIVO='Conduta da equipe da rede (VIVO)', C_LOGQ='Conduta da equipe de logística';
 const C_LOG='Exposição logística / via pública', C_RAS='Rastreabilidade, medição e fotos', C_CAD='Cadastro, perfil e terceiros',
       C_SUP='Ausência de supervisão / efetivo único', C_ESC='Escala e substituição', C_TIM='Divergência de presença (TimeMark)',
       C_APT='Aptidão física / fadiga', C_EPI='EPI e vestimenta', C_DOC='Documentação de segurança';
@@ -371,12 +372,14 @@ const OBRAS = {
   '669':'Capão Redondo',
   '671':'Parelheiros',
   '676':'Jd. Bonfiglioli – Jd. Jaqueline',
-  '682':'M\'Boi Mirim (noturno)'
+  '682':'M\'Boi Mirim (noturno)',
+  '688':'Jardim Helena'
 };
 
 /* =====================================================================
    2. REGISTROS (1 linha = 1 vistoria ou 1 RO)
-   tipo: 'Vistoria' | 'RO'      evento: null | 'perda' | 'tentativa' | 'preventivo'
+   tipo: 'Vistoria' | 'RO'      evento: null | 'perda' | 'tentativa' | 'suspeita' | 'preventivo'
+   suspeita = suspeita de conduta irregular da própria equipe, sem desfecho patrimonial informado
    dia: null quando o relatório não traz data exata
    pol / perfil / vest / inc: dados da planilha "Controle de Vistorias" (v14)
      Todas as equipes têm agente policial: as vistorias marcadas na planilha como
@@ -670,7 +673,14 @@ const REG = [
  cat:[], coord:[-23.7050,-46.7680],
  diag:'Vistoria noturna (21h30–23h00). Agentes M.J.M. e C.D.J.S. em frente ao DG, com colaboradores da logística, aguardando a equipe de rede da VIVO; procedimentos preestabelecidos reforçados durante a espera. Às 22h56, sem a chegada da equipe de rede, o Sr. Erickson foi acionado e repassou a informação ao grupo de supervisores. Às 23h30, retorno de que a equipe de rede já operava na Av. Taquandava, acompanhada pelos agentes. Sem inconsistências ou outros riscos; ponto de atenção: atraso da equipe de rede em operação noturna.',
  ro:null,
- rec:'Manter o acompanhamento da equipe de rede durante toda a execução, alinhar previamente com a VIVO o horário e o local de início e comunicar de imediato à supervisão qualquer atraso ou mudança de local.'}
+ rec:'Manter o acompanhamento da equipe de rede durante toda a execução, alinhar previamente com a VIVO o horário e o local de início e comunicar de imediato à supervisão qualquer atraso ou mudança de local.'},
+
+{id:'688_ro', obra:'688', frente:'Recolhimento de cabos – Jardim Pantanal', emp:'TRS', mes:12, dia:18, tipo:'RO', doc:'RO 010/2026', risco:4, evento:'suspeita',
+ resumo:'Suspeita de que a equipe de logística induziu três motoqueiros a furtar os cabos; policial no local apontava a posição do agente de segurança',
+ cat:[C_LOGQ,C_LOG], coord:[-23.4960,-46.4290],
+ diag:'Recolhimento de cabos em local de risco, no Jardim Pantanal – São Paulo/SP. Equipe de logística no local: D.S., B.C. e E.M. Supervisora responsável pela frente: J.',
+ ro:'18/12, 15h30: o agente de segurança da TCC R.R.S. presenciou a equipe de logística induzindo três motoqueiros a realizarem o furto dos cabos. No local, havia um policial apontando para onde o agente de segurança estava. Fatos repassados à Coordenação de Segurança pelo agente G. Quantidade de cabos e consumação do furto não informadas. Conduta acentua o risco de furtos e compromete a segurança e a integridade física da equipe.',
+ rec:'Apurar a conduta da equipe de logística, avaliar seu afastamento da frente e reforçar a escolta nos recolhimentos de cabos em áreas de risco.'}
 ];
 
 /* =====================================================================
@@ -699,7 +709,8 @@ const ACOES = [
  {obra:'637', emp:'TRS',    mes:11, origem:'Vistoria 026/2026', acao:'Registros fotográficos contínuos e identificação formal de terceiros'},
  {obra:'676', emp:'TRS',    mes:12, origem:'RO 008/2026 (02/12)', acao:'Alinhar com a VIVO a obrigatoriedade de acatar ordens de evacuação emitidas pela segurança e pela fiscalização'},
  {obra:'676', emp:'TRS',    mes:12, origem:'RO 008/2026 (02/12)', acao:'Proibir serviços sem cobertura visual da escolta e reforçar o efetivo em áreas críticas com frente separada do caminhão'},
- {obra:'682', emp:'TRS',    mes:12, origem:'Vistoria 029/2026', acao:'Alinhar previamente com a VIVO o horário e o local de início da equipe de rede em frentes noturnas'}
+ {obra:'682', emp:'TRS',    mes:12, origem:'Vistoria 029/2026', acao:'Alinhar previamente com a VIVO o horário e o local de início da equipe de rede em frentes noturnas'},
+ {obra:'688', emp:'TRS',    mes:12, origem:'RO 010/2026 (18/12)', acao:'Apurar a conduta da equipe de logística (suspeita de indução ao furto), avaliar seu afastamento da frente e reforçar a escolta em áreas de risco'}
 ];
 
 /* =====================================================================
@@ -801,6 +812,7 @@ function renderHeadline(){
   const altas = obras.filter(o => statusAtual(g[o]).risco >= 3);
   const perdas = recs.filter(r=>r.evento==='perda').sort((a,b)=>sortKey(b)-sortKey(a));
   const tent = recs.filter(r=>r.evento==='tentativa').sort((a,b)=>sortKey(a)-sortKey(b));
+  const susp = recs.filter(r=>r.evento==='suspeita').sort((a,b)=>sortKey(a)-sortKey(b));
   const ms = REG.map(r=>r.mes);
   const per = state.mes==='all' ? `${MES_C[Math.min(...ms)]}–${MES_C[Math.max(...ms)]}/${String(ANO).slice(2)}` : `${MESES[state.mes]}/${ANO}`;
   const escopo = (state.obra!=='all' ? `Obra ${nomeObra(state.obra)}` : (state.emp==='all' ? 'TR&S + Always' : empName(state.emp)))
@@ -829,7 +841,7 @@ function renderHeadline(){
       ${item('#f97316', `${altas.length}<span style="font-size:14px;color:#cfe3f7"> de ${obras.length}</span>`, 'obras em Alto/Crítico',
         altas.length ? `Status atual: ${altas.join(', ')}.` : 'Nenhuma obra em Alto/Crítico.')}
       ${item('#eab308', tent.length, tent.length===1?'tentativa contida':'tentativas contidas',
-        tent.length ? tent.map(t=>`<b>${t.obra}</b> – ${minusc(t.resumo)} (${dataFmt(t)})`).join('<br>') : 'Nenhuma tentativa de furto registrada.')}
+        (tent.length ? tent.map(t=>`<b>${t.obra}</b> – ${minusc(t.resumo)} (${dataFmt(t)})`).join('<br>') : 'Nenhuma tentativa de furto registrada.') + (susp.length ? `<br><span style="color:#d8ccff">Suspeita de conduta interna:</span> ` + susp.map(t=>`<b>${t.obra}</b> – indução ao furto de cabos pela equipe de logística (${dataFmt(t)})`).join('<br>') : ''))}
       ${item('#22c55e', melhora.length, melhora.length===1?'obra melhorou':'obras melhoraram',
         (melhora.length ? melhora.join(', ') + '.' : 'Nenhuma melhora registrada no período.') +
         (piora.length ? `<br><span style="color:#fca5a5">${piora.length>1?'Pioraram':'Piorou'}:</span> ${piora.join(', ')}.` : ''))}
@@ -925,7 +937,7 @@ function renderFicha(){
         <div class="tl-head"><span class="d">${dataFmt(r)}</span><span class="doc">${r.doc} · ${r.frente}</span>${chip(r.risco)}
           ${r.pol===true && !r.suspeita?`<span class="chip pm">${r.perfil===PMADM?'Policial (PM) + ADM':r.perfil===PM?'Policial (PM)':'Policial'}</span>`:''}${r.suspeita?`<span class="chip susp">Suspeita: agente pode não ser policial</span>`:''}
           ${r.vest===false?'<span class="chip r4">Vestimenta/EPI inadequado</span>':''}${r.inc===true?'<span class="chip r3">Inconsistência dos agentes</span>':''}
-          ${r.evento==='perda'?'<span class="chip r4">Perda patrimonial</span>':''}${r.evento==='tentativa'?'<span class="chip r3">Tentativa contida</span>':''}</div>
+          ${r.evento==='perda'?'<span class="chip r4">Perda patrimonial</span>':''}${r.evento==='tentativa'?'<span class="chip r3">Tentativa contida</span>':''}${r.evento==='suspeita'?'<span class="chip susp">Suspeita de conduta interna</span>':''}</div>
         ${r.suspeita?`<div class="blk susp"><span class="k">Suspeita sobre o perfil policial</span>${r.suspeita}</div>`:''}
         <div class="blk"><span class="k">Diagnóstico</span>${r.diag}</div>
         ${r.ro?`<div class="blk ro"><span class="k">Ocorrência</span>${r.ro}</div>`:''}
@@ -1004,10 +1016,11 @@ function renderStatusEmpresa(){
 const DESF = {
   perda:{n:'Perda patrimonial', c:'#ef4444', chip:'r4', curto:'Perda'},
   tentativa:{n:'Tentativa contida', c:'#f97316', chip:'r3', curto:'Contida'},
+  suspeita:{n:'Suspeita de conduta interna', c:'#c084fc', chip:'susp', curto:'Suspeita'},
   preventivo:{n:'RO preventivo', c:'#12A5DF', chip:'ghost', curto:'Preventivo'}
 };
 function renderEventos(){
-  const ev = filtrar().filter(r=>r.evento).sort((a,b)=>sortKey(b)-sortKey(a) || ['perda','tentativa','preventivo'].indexOf(a.evento)-['perda','tentativa','preventivo'].indexOf(b.evento));
+  const ev = filtrar().filter(r=>r.evento).sort((a,b)=>sortKey(b)-sortKey(a) || ['perda','suspeita','tentativa','preventivo'].indexOf(a.evento)-['perda','suspeita','tentativa','preventivo'].indexOf(b.evento));
   document.getElementById('eventos').innerHTML = ev.length ? ev.map(r=>`
     <div class="ev" onclick="abrirObra('${r.obra}')">
       <div class="ev-date">${dataFmt(r)}</div>
@@ -1050,12 +1063,12 @@ function renderDonut(){
 function renderDesfecho(){
   const recs = filtrar().filter(r=>r.evento);
   const emps = Object.keys(EMP).filter(e => filtrar().some(r=>r.emp===e));
-  const tipos = ['perda','tentativa','preventivo'];
+  const tipos = ['perda','suspeita','tentativa','preventivo'];
   const perdas = recs.filter(r=>r.evento==='perda');
   const pe = emps.map(e=>[e, perdas.filter(r=>r.emp===e).length]).filter(x=>x[1]);
   take('tkDesf', perdas.length
     ? (pe.length===1 ? `Todas as <em>${perdas.length} perdas</em> ocorreram na ${empName(pe[0][0])}` : `<em>${perdas.length} perdas</em>: ` + pe.map(([e,v])=>`${empName(e)} ${v}`).join(' · '))
-    : (recs.length ? 'Nenhuma perda; ocorrências contidas ou preventivas' : 'Sem ocorrências no filtro'));
+    : (recs.some(r=>r.evento==='suspeita') ? `Nenhuma perda; <em>${recs.filter(r=>r.evento==='suspeita').length}</em> suspeita${recs.filter(r=>r.evento==='suspeita').length>1?'s':''} de conduta interna` : recs.length ? 'Nenhuma perda; ocorrências contidas ou preventivas' : 'Sem ocorrências no filtro'));
   mk('cDesf', {type:'bar',
     data:{labels:emps.map(empName), datasets:tipos.map(t=>({label:DESF[t].n, backgroundColor:DESF[t].c, borderRadius:3, maxBarThickness:48,
       data:emps.map(e=>recs.filter(r=>r.emp===e && r.evento===t).length)}))},
@@ -1189,7 +1202,7 @@ function iniciarMapa(){
         <div class="row"><span class="sw" style="background:#ef4444;color:#fff;font-size:7px;font-weight:800;display:flex;align-items:center;justify-content:center;width:10px;height:10px">!</span>Obra com perda</div>
         <div class="row"><span class="sw" style="background:#64748b;box-shadow:0 0 0 1.5px #fff,0 0 0 3px #c084fc;margin:0 2px"></span>Suspeita de não policial</div>
         <div class="t">ROs (por desfecho)</div>
-        ${['perda','tentativa','preventivo'].map(t=>`<div class="row"><span class="ro-tag" style="--c:${DESF[t].c}">RO</span>${DESF[t].curto==='Contida'?'Tentativa contida':DESF[t].curto==='Perda'?'Perda':'Preventivo'}</div>`).join('')}
+        ${['perda','suspeita','tentativa','preventivo'].map(t=>`<div class="row"><span class="ro-tag" style="--c:${DESF[t].c}">RO</span>${DESF[t].curto==='Contida'?'Tentativa contida':DESF[t].curto==='Perda'?'Perda':DESF[t].curto==='Suspeita'?'Suspeita interna':'Preventivo'}</div>`).join('')}
       </div>`;
     L.DomEvent.disableClickPropagation(d);
     return d;
@@ -1232,7 +1245,7 @@ function renderMapa(){
     const num = (r.doc.match(/\d{3}/)||[''])[0];
     const d = DESF[r.evento] || DESF.preventivo;
     const icon = L.divIcon({className:'', html:`<div class="ro-tag${state.obra===r.obra?' sel':''}" style="--c:${d.c}">RO${num?' '+num:''}</div>`, iconSize:null, iconAnchor:[-7,26+i*19]});
-    L.marker(r.coord, {icon, zIndexOffset: 2000 + (r.evento==='perda'?300:r.evento==='tentativa'?200:0)})
+    L.marker(r.coord, {icon, zIndexOffset: 2000 + (r.evento==='perda'?300:r.evento==='suspeita'?250:r.evento==='tentativa'?200:0)})
       .bindTooltip(`<b>${r.doc}</b> · ${dataFmt(r)}<br>${nomeObra(r.obra)} · ${empName(r.emp)}<br><span style="color:${d.c}">${d.n}</span>${r.resumo?'<br>'+r.resumo:''}`, {direction:'top', offset:[18,-26-i*19]})
       .on('click', ()=>abrirObra(r.obra))
       .addTo(layerRO);
