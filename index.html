@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mapeamento de Risco em Obras · V11</title>
+<title>Mapeamento de Risco em Obras · V12</title>
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -199,7 +199,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 <header>
   <div class="brand">
     <h1>Mapeamento de Risco em Obras</h1>
-    <small>GIF International · V11 · Painel executivo · Dados até 18/12/2026 · inclui Controle de Vistorias v14</small>
+    <small>GIF International · V12 · Painel executivo · Dados até 22/12/2026 · inclui Controle de Vistorias v14</small>
   </div>
   <div class="filters">
     <label>Período<select id="fMes"></select></label>
@@ -680,7 +680,14 @@ const REG = [
  cat:[C_LOGQ,C_LOG], coord:[-23.4960,-46.4290],
  diag:'Recolhimento de cabos em local de risco, no Jardim Pantanal – São Paulo/SP. Equipe de logística no local: D.S., B.C. e E.M. Supervisora responsável pela frente: J.',
  ro:'18/12, 15h30: o agente de segurança da TCC R.R.S. presenciou a equipe de logística induzindo três motoqueiros a realizarem o furto dos cabos. No local, havia um policial apontando para onde o agente de segurança estava. Fatos repassados à Coordenação de Segurança pelo agente G. Quantidade de cabos e consumação do furto não informadas. Conduta acentua o risco de furtos e compromete a segurança e a integridade física da equipe.',
- rec:'Apurar a conduta da equipe de logística, avaliar seu afastamento da frente e reforçar a escolta nos recolhimentos de cabos em áreas de risco.'}
+ rec:'Apurar a conduta da equipe de logística, avaliar seu afastamento da frente e reforçar a escolta nos recolhimentos de cabos em áreas de risco.'},
+
+{id:'659_ro', obra:'659', frente:'R. Seis, 162-256 – Jardim Silvestre', emp:'TRS', mes:12, dia:22, tipo:'RO', doc:'RO 011/2026', risco:4, evento:'perda',
+ resumo:'Furto de cabos do poste por dois indivíduos, que fugiram para a comunidade; cabos não recuperados',
+ cat:[C_LOG], coord:[-23.435,-46.448],
+ diag:'Retirada de cabos por uma das equipes, em via pública próxima a comunidade. O agente de segurança P.F.C. foi deslocado do DG até o local por determinação do supervisor da Vivo.',
+ ro:'22/12, 09h10: a equipe informou que havia indivíduos tentando efetuar furto. Ao chegar, o agente P.F.C. presenciou dois indivíduos na prática do furto e foi ao encalço deles até a entrada da comunidade, sem alcançá-los. O furto se deu no poste, e não nos cabos já retirados pela equipe. Varredura na região não localizou os indivíduos nem os cabos. Quantidade subtraída não informada.',
+ rec:'Manter agente de segurança junto à equipe durante toda a retirada, estender a vigilância aos cabos ainda no poste e apurar a quantidade de material subtraído.'}
 ];
 
 /* =====================================================================
@@ -710,7 +717,8 @@ const ACOES = [
  {obra:'676', emp:'TRS',    mes:12, origem:'RO 008/2026 (02/12)', acao:'Alinhar com a VIVO a obrigatoriedade de acatar ordens de evacuação emitidas pela segurança e pela fiscalização'},
  {obra:'676', emp:'TRS',    mes:12, origem:'RO 008/2026 (02/12)', acao:'Proibir serviços sem cobertura visual da escolta e reforçar o efetivo em áreas críticas com frente separada do caminhão'},
  {obra:'682', emp:'TRS',    mes:12, origem:'Vistoria 029/2026', acao:'Alinhar previamente com a VIVO o horário e o local de início da equipe de rede em frentes noturnas'},
- {obra:'688', emp:'TRS',    mes:12, origem:'RO 010/2026 (18/12)', acao:'Apurar a conduta da equipe de logística (suspeita de indução ao furto), avaliar seu afastamento da frente e reforçar a escolta em áreas de risco'}
+ {obra:'688', emp:'TRS',    mes:12, origem:'RO 010/2026 (18/12)', acao:'Apurar a conduta da equipe de logística (suspeita de indução ao furto), avaliar seu afastamento da frente e reforçar a escolta em áreas de risco'},
+ {obra:'659', emp:'TRS',    mes:12, origem:'RO 011/2026 (22/12)', acao:'Manter agente junto à equipe durante toda a retirada, estender a vigilância aos cabos ainda no poste e apurar a quantidade subtraída'}
 ];
 
 /* =====================================================================
